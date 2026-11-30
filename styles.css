@@ -514,6 +514,8 @@ body {
 }
 
 .ipa-highlight {
+  display: inline-block;
+  white-space: nowrap;
   font-family: var(--font-mono);
   color: var(--accent);
   background: rgba(15, 23, 42, 0.48);
@@ -1164,7 +1166,7 @@ body {
    ========================================================================== */
 .match-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 13px;
 }
 
@@ -1177,14 +1179,17 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .match-word {
   font-weight: 800;
   font-size: 1.14rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .styled-select,
