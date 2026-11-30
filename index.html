@@ -1,39 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi" data-motion="live">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 7 – Pronunciation Review | Vowel Sounds Interactive Worksheet</title>
+  <title>Unit 7 – Pronunciation Review | Interactive English Phonetics</title>
+  <meta name="description" content="Bài tập tương tác luyện phát âm tiếng Anh Unit 7: 6 nguyên âm /iː/, /ɪ/, /e/, /æ/, /ʌ/, /ɑː/ kèm âm thanh, chấm điểm tự động và lưu lịch sử làm bài." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    document.documentElement.classList.add('m-enter');
+    setTimeout(() => document.documentElement.classList.add('m-enter-done'), 900);
+  </script>
 </head>
 <body>
 
-  <!-- Sticky Top Progress & Share Bar -->
+  <!-- Ambient Classroom Background Glows (Zero Violet, Dusk Slate + Sky + Warm Amber) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-sky"></div>
+    <div class="ambient-orb orb-teal"></div>
+    <div class="ambient-orb orb-amber"></div>
+  </div>
+
+  <!-- Confetti Canvas for Celebrations -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Progress, History & Action Bar -->
   <header class="sticky-bar">
     <div class="sticky-bar-inner">
       <div class="brand-mini">
+        <img class="mini-sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Owl mascot" width="32" height="32" />
         <span class="brand-badge">UNIT 7</span>
-        <span>Pronunciation Review</span>
+        <span class="brand-name">Pronunciation Lab</span>
       </div>
 
-      <div class="progress-wrap">
+      <div class="progress-wrap" title="Tiến độ hoàn thành 11 bài tập">
         <div class="progress-track">
           <div class="progress-fill" id="globalProgressFill"></div>
         </div>
-        <span class="progress-text" id="globalProgressText">0% Completed</span>
+        <span class="progress-text" id="globalProgressText">0% (0/133)</span>
       </div>
 
       <div class="top-actions">
-        <button class="btn btn-secondary" id="btnShareLink" title="Copy link bài tập cho học sinh">
+        <button class="btn btn-history" id="btnOpenHistory" type="button" title="Xem lịch sử nộp bài và kiểm tra từng bài">
+          <span>📜 Lịch sử</span>
+          <span class="history-count-badge" id="historyCountBadge">0</span>
+        </button>
+        <button class="btn btn-secondary" id="btnShareLink" type="button" title="Copy link bài tập cho học sinh">
           🔗 Copy Link
         </button>
-        <button class="btn btn-success" id="btnCheckAll">
-          ✅ Nộp bài & Chấm điểm
+        <button class="btn btn-success" id="btnCheckAll" type="button">
+          ✅ Nộp bài &amp; Chấm điểm
         </button>
-        <button class="btn btn-outline" id="btnResetAll" title="Làm lại từ đầu">
+        <button class="btn btn-outline" id="btnResetAll" type="button" title="Làm lại từ đầu">
           🔄 Làm lại
         </button>
       </div>
@@ -41,108 +61,202 @@
   </header>
 
   <main class="container">
-    <!-- Hero Section -->
-    <section class="hero-card">
-      <span class="hero-eyebrow">Interactive English Phonetics Worksheet</span>
-      <h1 class="hero-title">UNIT 7 – PRONUNCIATION REVIEW</h1>
-      <p class="hero-subtitle">
-        Target Vowel Sounds: <strong>/iː/ – /ɪ/ – /e/ – /æ/ – /ʌ/ – /ɑː/</strong> &nbsp;|&nbsp; Bấm vào từng âm bên dưới để nghe phát âm mẫu!
-      </p>
+    <!-- Hero Section with Hero Entrance & Classroom Stickers -->
+    <section class="hero-card" data-enter>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges-row">
+            <span class="hero-eyebrow">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" alt="" width="20" height="20" />
+              Interactive English Phonetics
+            </span>
+            <span class="diecut-sticker sticker-tilt-left">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3b6/512.gif" alt="" width="18" height="18" />
+              Listen &amp; Speak!
+            </span>
+          </div>
+
+          <h1 class="hero-title">UNIT 7 – PRONUNCIATION REVIEW</h1>
+          <p class="hero-subtitle">
+            Chinh phục 6 nguyên âm trọng tâm:
+            <strong class="ipa-highlight">/iː/ · /ɪ/ · /e/ · /æ/ · /ʌ/ · /ɑː/</strong>
+            — Bấm vào từng thẻ âm bên dưới để nghe phát âm chuẩn Anh-Anh!
+          </p>
+        </div>
+
+        <!-- Animated Classroom Sticker Showcase -->
+        <div class="hero-mascot-cluster" aria-hidden="true">
+          <div class="mascot-main-badge">
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Professor Owl" width="84" height="84" />
+            <div class="mascot-speech">Let's master 6 vowels! 🎯</div>
+          </div>
+          <div class="floating-sticker fs-books">
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4da/512.gif" alt="" width="40" height="40" />
+          </div>
+          <div class="floating-sticker fs-star">
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f31f/512.gif" alt="" width="38" height="38" />
+          </div>
+        </div>
+      </div>
 
       <div class="phoneme-strip">
-        <div class="phoneme-chip" onclick="speakWord('sheep')">
+        <button type="button" class="phoneme-chip" onclick="speakWord('sheep', this)">
           <div>
             <div class="phoneme-symbol">/iː/</div>
             <div class="phoneme-example">sh<strong>ee</strong>p, gr<strong>ee</strong>n</div>
           </div>
-          <span>🔊</span>
-        </div>
-        <div class="phoneme-chip" onclick="speakWord('ship')">
+          <span class="audio-wave-icon">🔊</span>
+        </button>
+        <button type="button" class="phoneme-chip" onclick="speakWord('ship', this)">
           <div>
             <div class="phoneme-symbol">/ɪ/</div>
             <div class="phoneme-example">sh<strong>i</strong>p, f<strong>i</strong>sh</div>
           </div>
-          <span>🔊</span>
-        </div>
-        <div class="phoneme-chip" onclick="speakWord('bed')">
+          <span class="audio-wave-icon">🔊</span>
+        </button>
+        <button type="button" class="phoneme-chip" onclick="speakWord('bed', this)">
           <div>
             <div class="phoneme-symbol">/e/</div>
             <div class="phoneme-example">b<strong>e</strong>d, p<strong>e</strong>n</div>
           </div>
-          <span>🔊</span>
-        </div>
-        <div class="phoneme-chip" onclick="speakWord('cat')">
+          <span class="audio-wave-icon">🔊</span>
+        </button>
+        <button type="button" class="phoneme-chip" onclick="speakWord('cat', this)">
           <div>
             <div class="phoneme-symbol">/æ/</div>
             <div class="phoneme-example">c<strong>a</strong>t, bl<strong>a</strong>ck</div>
           </div>
-          <span>🔊</span>
-        </div>
-        <div class="phoneme-chip" onclick="speakWord('cup')">
+          <span class="audio-wave-icon">🔊</span>
+        </button>
+        <button type="button" class="phoneme-chip" onclick="speakWord('cup', this)">
           <div>
             <div class="phoneme-symbol">/ʌ/</div>
             <div class="phoneme-example">c<strong>u</strong>p, m<strong>o</strong>ther</div>
           </div>
-          <span>🔊</span>
-        </div>
-        <div class="phoneme-chip" onclick="speakWord('car')">
+          <span class="audio-wave-icon">🔊</span>
+        </button>
+        <button type="button" class="phoneme-chip" onclick="speakWord('car', this)">
           <div>
             <div class="phoneme-symbol">/ɑː/</div>
             <div class="phoneme-example">c<strong>ar</strong>, p<strong>ar</strong>k</div>
           </div>
-          <span>🔊</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Student Info -->
-    <section class="student-info-card">
-      <div class="input-group">
-        <label for="studentName">Student's Full Name (Họ và tên)</label>
-        <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." />
-      </div>
-      <div class="input-group">
-        <label for="studentClass">Class (Lớp)</label>
-        <input type="text" id="studentClass" placeholder="Ví dụ: 7A1..." />
-      </div>
-      <div class="input-group">
-        <label for="studentDate">Date (Ngày làm bài)</label>
-        <input type="date" id="studentDate" />
-      </div>
-      <div class="input-group">
-        <label>Chế độ hiển thị</label>
-        <button class="btn btn-outline" id="btnToggleViewMode" style="width:100%">
-          📋 Xem tất cả bài tập cùng lúc
+          <span class="audio-wave-icon">🔊</span>
         </button>
       </div>
     </section>
 
+    <!-- Student Info & Study Buddy Strip -->
+    <section class="student-info-card">
+      <div class="input-group">
+        <label for="studentName">👨‍🎓 Student's Full Name (Họ và tên)</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." autocomplete="name" />
+      </div>
+      <div class="input-group">
+        <label for="studentClass">🏫 Class (Lớp)</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 7A1..." />
+      </div>
+      <div class="input-group">
+        <label for="studentDate">📅 Date (Ngày làm bài)</label>
+        <input type="date" id="studentDate" />
+      </div>
+      <div class="input-group">
+        <label>🎛️ Chế độ hiển thị</label>
+        <button class="btn btn-outline" id="btnToggleViewMode" type="button" style="width:100%">
+          🎯 Chế độ làm từng bài một
+        </button>
+      </div>
+    </section>
+
+    <!-- Encouraging Classroom Sticker Banner -->
+    <div class="study-sticker-strip" aria-label="Study Tips">
+      <div class="sticker-pill">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4a1/512.gif" alt="Tip" width="28" height="28" />
+        <span><strong>Mẹo học nhanh:</strong> Bấm nút 🔊 ở từng câu để nghe giọng chuẩn trước khi chọn đáp án!</span>
+      </div>
+      <div class="sticker-pill">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/23f0/512.gif" alt="Auto history" width="26" height="26" />
+        <span>Mỗi lần bấm <strong>Kiểm tra bài</strong> hoặc <strong>Nộp bài</strong> đều được lưu tự động vào <strong>📜 Lịch sử</strong>.</span>
+      </div>
+    </div>
+
     <!-- Quick Navigation Tabs -->
-    <nav class="nav-tabs" id="exerciseTabs"></nav>
+    <nav class="nav-tabs" id="exerciseTabs" aria-label="Danh sách bài tập"></nav>
 
     <!-- All 11 Exercises Container -->
     <div id="exercisesWrapper"></div>
   </main>
 
   <!-- Result Summary Modal -->
-  <div class="summary-modal-backdrop" id="resultModal">
+  <div class="summary-modal-backdrop" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentInfo">
     <div class="summary-modal">
-      <span class="ex-badge">KẾT QUẢ BÀI LÀM</span>
-      <h2 id="modalStudentInfo" style="margin-top:6px; font-size:1.35rem;">Chúc mừng em đã hoàn thành!</h2>
-      <div class="score-circle">
-        <span class="big-num" id="modalScorePoint">0/10</span>
-        <span class="sub-num" id="modalScoreRaw">0 / 0 câu đúng</span>
+      <div class="modal-sticker-wrap">
+        <img id="modalStickerGif" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="Achievement sticker" width="76" height="76" />
       </div>
-      <p id="modalFeedbackMsg" style="color:var(--text-muted); margin-bottom:20px;"></p>
-      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="closeModal()">Xem chi tiết đáp án</button>
-        <button class="btn btn-secondary" onclick="window.print()">🖨️ In / Lưu PDF kết quả</button>
+      <span class="ex-badge">KẾT QUẢ BÀI LÀM</span>
+      <h2 id="modalStudentInfo" class="modal-heading">Chúc mừng em đã hoàn thành!</h2>
+      <div class="score-circle">
+        <span class="big-num" id="modalScorePoint">0.0</span>
+        <span class="sub-num" id="modalScoreRaw">0 / 133 ý đúng</span>
+      </div>
+      <p id="modalFeedbackMsg" class="modal-feedback-text"></p>
+      <div class="saved-history-pill">
+        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2705/512.gif" alt="" width="18" height="18" />
+        <span>Đã lưu kết quả này vào Lịch sử làm bài</span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" onclick="closeModal()">👀 Xem chi tiết đáp án</button>
+        <button class="btn btn-history" type="button" onclick="closeModal(); openHistoryModal();">📜 Xem lịch sử</button>
+        <button class="btn btn-secondary" type="button" onclick="window.print()">🖨️ In / Lưu PDF</button>
       </div>
     </div>
   </div>
 
+  <!-- Submission & Check History Modal / Drawer -->
+  <div class="history-modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="history-panel">
+      <div class="history-header">
+        <div class="history-title-row">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="" width="36" height="36" />
+          <div>
+            <h2 id="historyModalTitle">Lịch sử Nộp bài &amp; Kiểm tra</h2>
+            <p class="history-sub">Tự động lưu mỗi khi em nhấn Nộp toàn bài hoặc Kiểm tra từng bài</p>
+          </div>
+        </div>
+        <button class="btn-icon-close" type="button" onclick="closeHistoryModal()" aria-label="Đóng lịch sử">✕</button>
+      </div>
+
+      <div class="history-stats-row" id="historyStatsRow">
+        <div class="h-stat-card">
+          <span class="h-stat-label">Tổng lượt lưu</span>
+          <strong class="h-stat-val" id="hStatTotal">0</strong>
+        </div>
+        <div class="h-stat-card">
+          <span class="h-stat-label">Điểm nộp cao nhất</span>
+          <strong class="h-stat-val accent-gold" id="hStatBest">—</strong>
+        </div>
+        <div class="h-stat-card">
+          <span class="h-stat-label">Lần lưu gần nhất</span>
+          <strong class="h-stat-val" id="hStatLatest">—</strong>
+        </div>
+      </div>
+
+      <div class="history-toolbar">
+        <div class="history-filters" id="historyFilters">
+          <button type="button" class="filter-chip active" data-filter="all" onclick="setHistoryFilter('all')">Tất cả</button>
+          <button type="button" class="filter-chip" data-filter="full" onclick="setHistoryFilter('full')">🏆 Nộp toàn bài</button>
+          <button type="button" class="filter-chip" data-filter="single" onclick="setHistoryFilter('single')">📝 Kiểm tra từng bài</button>
+        </div>
+        <button type="button" class="btn btn-danger-ghost" id="btnClearHistory" onclick="clearAllHistory()">
+          🗑️ Xóa lịch sử
+        </button>
+      </div>
+
+      <div class="history-list" id="historyListContainer"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
-  <div class="toast" id="toastMsg">Đã sao chép link bài tập!</div>
+  <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã sao chép link bài tập!</div>
 
   <script src="app.js"></script>
 </body>

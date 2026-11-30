@@ -1,14 +1,49 @@
 /* ==========================================================================
-   UNIT 7 – PRONUNCIATION REVIEW INTERACTIVE LOGIC (11 EXERCISES)
+   UNIT 7 – PRONUNCIATION REVIEW INTERACTIVE LOGIC (11 EXERCISES + HISTORY)
    ========================================================================== */
 
-// --- 1. SPEECH SYNTHESIS (TTS) ---
-function speakWord(text) {
+const STORAGE_KEYS = {
+  HISTORY: 'unit7_pronunciation_history_v1',
+  PROFILE: 'unit7_student_profile_v1'
+};
+
+const STICKER_GIFS = {
+  owl: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif',
+  grad: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif',
+  books: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f4da/512.gif',
+  trophy: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif',
+  starStruck: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f929/512.gif',
+  party: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f389/512.gif',
+  rocket: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif',
+  bulb: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f4a1/512.gif',
+  sparkles: 'https://fonts.gstatic.com/s/e/notoemoji/latest/2728/512.gif',
+  fire: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f525/512.gif',
+  biceps: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f4aa/512.gif',
+  clap: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f44f/512.gif',
+  hundred: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f4af/512.gif',
+  pencil: 'https://fonts.gstatic.com/s/e/notoemoji/latest/270f_fe0f/512.gif',
+  nerd: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f913/512.gif',
+  thinking: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f914/512.gif',
+  writing: 'https://fonts.gstatic.com/s/e/notoemoji/latest/270d_fe0f/512.gif',
+  notes: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f3b6/512.gif',
+  target: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f3af/512.gif',
+  star: 'https://fonts.gstatic.com/s/e/notoemoji/latest/1f31f/512.gif'
+};
+
+// --- 1. SPEECH SYNTHESIS (TTS) WITH VISUAL SPEAKING INDICATOR ---
+let activeAudioEl = null;
+
+function speakWord(text, btnEl = null) {
   if (!('speechSynthesis' in window)) {
     showToast('Trình duyệt không hỗ trợ phát âm thanh.');
     return;
   }
   window.speechSynthesis.cancel();
+  if (activeAudioEl) {
+    activeAudioEl.classList.remove('is-speaking');
+    activeAudioEl = null;
+  }
+
   const cleanText = text.replace(/<[^>]*>/g, '').trim();
   const utter = new SpeechSynthesisUtterance(cleanText);
   utter.lang = 'en-GB';
@@ -16,6 +51,20 @@ function speakWord(text) {
   const voices = window.speechSynthesis.getVoices();
   const gbVoice = voices.find(v => v.lang.includes('en-GB')) || voices.find(v => v.lang.startsWith('en'));
   if (gbVoice) utter.voice = gbVoice;
+
+  if (btnEl) {
+    activeAudioEl = btnEl;
+    btnEl.classList.add('is-speaking');
+  }
+  utter.onend = () => {
+    if (btnEl) btnEl.classList.remove('is-speaking');
+    if (activeAudioEl === btnEl) activeAudioEl = null;
+  };
+  utter.onerror = () => {
+    if (btnEl) btnEl.classList.remove('is-speaking');
+    if (activeAudioEl === btnEl) activeAudioEl = null;
+  };
+
   window.speechSynthesis.speak(utter);
 }
 
@@ -74,7 +123,7 @@ const DATA = {
       { k: 'D', ipa: '/hɑːt/' },
       { k: 'E', ipa: '/ʃiːp/' },
       { k: 'F', ipa: '/mæn/' },
-      { k: 'G', ipa: '/blæk/ (G: /bæd/ in sheet)' },
+      { k: 'G', ipa: '/blæk/' },
       { k: 'H', ipa: '/pɑːk/' },
       { k: 'I', ipa: '/bed/' },
       { k: 'J', ipa: '/fɪʃ/' }
@@ -93,27 +142,30 @@ const DATA = {
     ]
   },
 
+  // FIXED EXERCISE 5:
+  // 1) Fixed duplicate 'r' stems: c + [ar] = car, p + [ar] + k = park, f + [ar] + m = farm
+  // 2) Selectable vowel option buttons directly on each card (no typing, no extra text hints!)
   ex5: {
-    box: ['ee', 'i', 'e', 'a', 'u', 'ar', 'o'],
+    box: ['ee', 'ea', 'i', 'e', 'a', 'u', 'ar', 'o'],
     items: [
-      { id: 1, pre: 'sh', post: 'p', hint: '(con cừu)', full: 'sheep', ans: ['ee'] },
-      { id: 2, pre: 'sh', post: 'p', hint: '(the boat)', full: 'ship', ans: ['i'] },
-      { id: 3, pre: 'p', post: 'n', hint: '', full: 'pen', ans: ['e', 'a'] },
-      { id: 4, pre: 'm', post: 'n', hint: '', full: 'man', ans: ['a', 'e'] },
-      { id: 5, pre: 'c', post: 'p', hint: '', full: 'cup', ans: ['u', 'a'] },
-      { id: 6, pre: 'c', post: 'r', hint: '', full: 'car', ans: ['ar'] },
-      { id: 7, pre: 'sl', post: 'p', hint: '', full: 'sleep', ans: ['ee', 'i'] },
-      { id: 8, pre: 'f', post: 'sh', hint: '', full: 'fish', ans: ['i'] },
-      { id: 9, pre: 'b', post: 'd', hint: '', full: 'bed', ans: ['e', 'a'] },
-      { id: 10, pre: 'p', post: 'rk', hint: '', full: 'park', ans: ['ar'] },
-      { id: 11, pre: 'tr', post: '', hint: '(tree)', full: 'tree', ans: ['ee'] },
-      { id: 12, pre: 'bl', post: 'ck', hint: '', full: 'black', ans: ['a'] },
-      { id: 13, pre: 's', post: 'n', hint: '', full: 'sun', ans: ['u'] },
-      { id: 14, pre: 'h', post: 'rt', hint: '(heart)', full: 'heart', ans: ['ea', 'ar'] },
-      { id: 15, pre: 'm', post: 'lk', hint: '', full: 'milk', ans: ['i'] },
-      { id: 16, pre: 'f', post: 'rm', hint: '', full: 'farm', ans: ['ar'] },
-      { id: 17, pre: 'h', post: 'ppy', hint: '', full: 'happy', ans: ['a'] },
-      { id: 18, pre: 'br', post: 'ther', hint: '(/ʌ/ sound)', full: 'brother', ans: ['o', 'u'] }
+      { id: 1, pre: 'sh', post: 'p', full: 'sheep', choices: ['e', 'ee', 'u', 'ea'], ans: ['ee'] },
+      { id: 2, pre: 'sh', post: 'p', full: 'ship', choices: ['ea', 'a', 'i', 'e'], ans: ['i'] },
+      { id: 3, pre: 'p', post: 'n', full: 'pen', choices: ['e', 'ee', 'ar', 'o'], ans: ['e'] },
+      { id: 4, pre: 'm', post: 'n', full: 'man', choices: ['ee', 'a', 'i', 'ar'], ans: ['a'] },
+      { id: 5, pre: 'c', post: 'p', full: 'cup', choices: ['ee', 'e', 'u', 'ea'], ans: ['u'] },
+      { id: 6, pre: 'c', post: '', full: 'car', choices: ['i', 'ar', 'ee', 'u'], ans: ['ar'] },
+      { id: 7, pre: 'sl', post: 'p', full: 'sleep', choices: ['u', 'ar', 'e', 'ee'], ans: ['ee'] },
+      { id: 8, pre: 'f', post: 'sh', full: 'fish', choices: ['i', 'ee', 'e', 'ar'], ans: ['i'] },
+      { id: 9, pre: 'b', post: 'd', full: 'bed', choices: ['ee', 'e', 'o', 'ar'], ans: ['e'] },
+      { id: 10, pre: 'p', post: 'k', full: 'park', choices: ['i', 'e', 'ar', 'a'], ans: ['ar'] },
+      { id: 11, pre: 'tr', post: '', full: 'tree', choices: ['i', 'ee', 'e', 'u'], ans: ['ee'] },
+      { id: 12, pre: 'bl', post: 'ck', full: 'black', choices: ['ee', 'ea', 'a', 'ar'], ans: ['a'] },
+      { id: 13, pre: 's', post: 'n', full: 'sun', choices: ['e', 'u', 'a', 'ar'], ans: ['u'] },
+      { id: 14, pre: 'h', post: 'rt', full: 'heart', choices: ['ea', 'ee', 'i', 'o'], ans: ['ea'] },
+      { id: 15, pre: 'm', post: 'lk', full: 'milk', choices: ['ee', 'a', 'i', 'ar'], ans: ['i'] },
+      { id: 16, pre: 'f', post: 'm', full: 'farm', choices: ['ee', 'i', 'u', 'ar'], ans: ['ar'] },
+      { id: 17, pre: 'h', post: 'ppy', full: 'happy', choices: ['a', 'ee', 'u', 'ar'], ans: ['a'] },
+      { id: 18, pre: 'br', post: 'ther', full: 'brother', choices: ['ee', 'o', 'i', 'ar'], ans: ['o'] }
     ]
   },
 
@@ -260,6 +312,7 @@ const DATA = {
 const STATE = {
   viewAll: true,
   activeTab: 1,
+  historyFilter: 'all',
   ex1: {},
   ex2: { '/iː/': [], '/ɪ/': [], '/e/': [], '/æ/': [], '/ʌ/': [], '/ɑː/': [] },
   ex2SelectedWord: null,
@@ -267,9 +320,9 @@ const STATE = {
   ex4: {},
   ex5: {},
   ex6Targets: {},
-  ex6Mode: 'auto', // 'auto' (AI reads random word) | 'teacher' (Teacher reads in class)
+  ex6Mode: 'auto',
   ex6: {},
-  ex7: {}, // id -> Set of clicked words
+  ex7: {},
   ex8: {},
   ex9: {},
   ex10: {},
@@ -282,25 +335,25 @@ function initEx6Targets() {
   });
 }
 
-// --- 4. RENDER ALL EXERCISES ---
+// --- 4. EXERCISE METADATA WITH ANIMATED CLASSROOM STICKERS ---
 const EX_TITLES = [
-  { id: 1, short: 'Ex 1: Odd One Out', title: 'EXERCISE 1. ODD ONE OUT', desc: 'Choose the word whose underlined vowel sound is different from the other three. (Bấm 🔊 để nghe phát âm)' },
-  { id: 2, short: 'Ex 2: Classify', title: 'EXERCISE 2. CLASSIFY THE WORDS', desc: 'Bấm chọn một từ trong khung rồi bấm vào cột âm tương ứng (hoặc kéo thả từ vào cột).' },
-  { id: 3, short: 'Ex 3: Choose Word', title: 'EXERCISE 3. CHOOSE THE CORRECT WORD', desc: 'Choose the word in brackets that completes each sentence. Pay attention to the vowel sounds.' },
-  { id: 4, short: 'Ex 4: Phonetic Match', title: 'EXERCISE 4. MATCH WITH PHONETIC TRANSCRIPTIONS', desc: 'Match each word in Column A with the correct phonetic transcription in Column B.' },
-  { id: 5, short: 'Ex 5: Complete Words', title: 'EXERCISE 5. COMPLETE THE WORDS', desc: 'Complete each word with the correct vowel spelling (ee – i – e – a – u – ar – o).' },
-  { id: 6, short: 'Ex 6: Minimal Pairs', title: 'EXERCISE 6. MINIMAL PAIRS – LISTEN AND CIRCLE', desc: 'Bấm nút 🔊 Nghe từ để máy đọc ngẫu nhiên 1 trong 2 từ, sau đó chọn từ em nghe được (hoặc chuyển sang chế độ Giáo viên đọc trên lớp).' },
-  { id: 7, short: 'Ex 7: Underline Sound', title: 'EXERCISE 7. UNDERLINE THE WORD WITH THE TARGET SOUND', desc: 'Bấm trực tiếp vào (các) từ trong câu có chứa âm nguyên âm được cho trong ngoặc.' },
-  { id: 8, short: 'Ex 8: Fill in Blanks', title: 'EXERCISE 8. FILL IN THE BLANKS', desc: 'Choose the correct word from the box to complete each sentence. Each word is used only once.' },
-  { id: 9, short: 'Ex 9: Identify Sounds', title: 'EXERCISE 9. READ AND IDENTIFY THE VOWEL SOUNDS', desc: 'Read the sentences and choose the vowel sound of the bold word.' },
-  { id: 10, short: 'Ex 10: Conversations', title: 'EXERCISE 10. CONVERSATION PRACTICE', desc: 'Complete the conversations using the words in the box.' },
-  { id: 11, short: 'Ex 11: Challenge', title: 'EXERCISE 11. PRONUNCIATION CHALLENGE', desc: 'Nghe mẫu, bấm 🎙️ Luyện đọc để kiểm tra phát âm bằng giọng nói và tìm từ cho bảng Extra Challenge!' }
+  { id: 1, sticker: STICKER_GIFS.thinking, short: 'Ex 1: Odd One Out', title: 'EXERCISE 1. ODD ONE OUT', desc: 'Chọn từ có phần gạch chân phát âm khác với 3 từ còn lại. (Bấm 🔊 để nghe mẫu)' },
+  { id: 2, sticker: STICKER_GIFS.books, short: 'Ex 2: Classify', title: 'EXERCISE 2. CLASSIFY THE WORDS', desc: 'Bấm chọn một từ trong khung rồi bấm vào cột nguyên âm tương ứng (hoặc kéo thả vào cột).' },
+  { id: 3, sticker: STICKER_GIFS.target, short: 'Ex 3: Choose Word', title: 'EXERCISE 3. CHOOSE THE CORRECT WORD', desc: 'Chọn từ đúng trong ngoặc để hoàn thành câu dựa vào ngữ cảnh và nguyên âm.' },
+  { id: 4, sticker: STICKER_GIFS.nerd, short: 'Ex 4: Phonetic Match', title: 'EXERCISE 4. MATCH WITH PHONETIC TRANSCRIPTIONS', desc: 'Nối mỗi từ tiếng Anh với phiên âm quốc tế (IPA) chính xác.' },
+  { id: 5, sticker: STICKER_GIFS.pencil, short: 'Ex 5: Complete Words', title: 'EXERCISE 5. COMPLETE THE WORDS', desc: 'Bấm chọn vần nguyên âm đúng bên dưới mỗi từ để hoàn thành từ vựng.' },
+  { id: 6, sticker: STICKER_GIFS.notes, short: 'Ex 6: Minimal Pairs', title: 'EXERCISE 6. MINIMAL PAIRS – LISTEN AND CIRCLE', desc: 'Bấm nút 🔊 Nghe để máy đọc ngẫu nhiên 1 trong 2 từ rồi chọn từ em nghe được.' },
+  { id: 7, sticker: STICKER_GIFS.writing, short: 'Ex 7: Underline Sound', title: 'EXERCISE 7. UNDERLINE THE WORD WITH THE TARGET SOUND', desc: 'Bấm trực tiếp vào (các) từ trong câu có chứa nguyên âm mục tiêu.' },
+  { id: 8, sticker: STICKER_GIFS.bulb, short: 'Ex 8: Fill in Blanks', title: 'EXERCISE 8. FILL IN THE BLANKS', desc: 'Chọn từ thích hợp trong hộp từ để điền vào chỗ trống. Mỗi từ dùng một lần.' },
+  { id: 9, sticker: STICKER_GIFS.sparkles, short: 'Ex 9: Identify Sounds', title: 'EXERCISE 9. READ AND IDENTIFY THE VOWEL SOUNDS', desc: 'Đọc câu và bấm chọn ký hiệu phiên âm nguyên âm của từ in đậm.' },
+  { id: 10, sticker: STICKER_GIFS.grad, short: 'Ex 10: Conversations', title: 'EXERCISE 10. CONVERSATION PRACTICE', desc: 'Hoàn thành các đoạn hội thoại ngắn bằng các từ cho sẵn trong khung.' },
+  { id: 11, sticker: STICKER_GIFS.rocket, short: 'Ex 11: Challenge', title: 'EXERCISE 11. PRONUNCIATION CHALLENGE', desc: 'Nghe mẫu, bấm 🎙️ Luyện đọc để chấm phát âm giọng nói và hoàn thành bảng Extra Challenge!' }
 ];
 
 function renderTabs() {
   const nav = document.getElementById('exerciseTabs');
   nav.innerHTML = EX_TITLES.map(ex => `
-    <button class="nav-tab ${!STATE.viewAll && STATE.activeTab === ex.id ? 'active' : ''}" onclick="jumpToExercise(${ex.id})" id="tabBtn_${ex.id}">
+    <button type="button" class="nav-tab ${!STATE.viewAll && STATE.activeTab === ex.id ? 'active' : ''}" onclick="jumpToExercise(${ex.id})" id="tabBtn_${ex.id}">
       <span class="done-dot"></span>
       <span>${ex.short}</span>
     </button>
@@ -325,10 +378,15 @@ function buildSectionShell(exMeta, bodyHtml) {
   return `
     <section class="exercise-section ${!STATE.viewAll && STATE.activeTab !== exMeta.id ? 'hidden-section' : ''}" id="section_ex${exMeta.id}" data-exid="${exMeta.id}">
       <div class="ex-header">
-        <div>
-          <span class="ex-badge">Part ${exMeta.id} of 11</span>
-          <h2 class="ex-title">${exMeta.title}</h2>
-          <p class="ex-desc">${exMeta.desc}</p>
+        <div class="ex-header-left">
+          <div class="ex-sticker-box" aria-hidden="true">
+            <img src="${exMeta.sticker}" alt="" width="38" height="38" loading="lazy" />
+          </div>
+          <div>
+            <span class="ex-badge">Part ${exMeta.id} of 11</span>
+            <h2 class="ex-title">${exMeta.title}</h2>
+            <p class="ex-desc">${exMeta.desc}</p>
+          </div>
         </div>
         <div class="ex-score-pill" id="scorePill_ex${exMeta.id}">Chưa chấm</div>
       </div>
@@ -336,10 +394,10 @@ function buildSectionShell(exMeta, bodyHtml) {
         ${bodyHtml}
       </div>
       <div class="ex-footer">
-        <span id="feedback_ex${exMeta.id}" style="font-weight:700; font-size:0.9rem; color:var(--text-muted);">Hoàn thành các câu bên trên rồi bấm Kiểm tra đáp án.</span>
-        <div style="display:flex; gap:8px;">
-          <button class="btn btn-outline" onclick="resetSingleExercise(${exMeta.id})">Làm lại bài ${exMeta.id}</button>
-          <button class="btn btn-primary" onclick="gradeExercise(${exMeta.id})">✓ Kiểm tra bài ${exMeta.id}</button>
+        <span class="ex-footer-msg" id="feedback_ex${exMeta.id}">Hoàn thành các câu bên trên rồi bấm Kiểm tra bài ${exMeta.id}.</span>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="resetSingleExercise(${exMeta.id})">🔄 Làm lại bài ${exMeta.id}</button>
+          <button type="button" class="btn btn-primary" onclick="gradeExercise(${exMeta.id})">✓ Kiểm tra bài ${exMeta.id}</button>
         </div>
       </div>
     </section>
@@ -376,7 +434,7 @@ function renderEx1Body() {
         ${q.options.map(opt => `
           <div class="odd-option ${STATE.ex1[q.id] === opt.k ? 'selected' : ''}" id="ex1_opt_${q.id}_${opt.k}" onclick="selectEx1(${q.id}, '${opt.k}')">
             <span><strong>${opt.k}.</strong> ${opt.html}</span>
-            <button type="button" class="btn-audio" onclick="event.stopPropagation(); speakWord('${opt.say}')">🔊</button>
+            <button type="button" class="btn-audio" onclick="event.stopPropagation(); speakWord('${opt.say}', this)">🔊</button>
           </div>
         `).join('')}
       </div>
@@ -412,7 +470,7 @@ function renderEx2Body() {
            ondragstart="onDragStartEx2(event, '${w}')"
            onclick="clickBankWordEx2('${w}')">
         <span>${w}</span>
-        <span onclick="event.stopPropagation(); speakWord('${w}')" title="Nghe">🔊</span>
+        <span onclick="event.stopPropagation(); speakWord('${w}')" title="Nghe phát âm">🔊</span>
       </div>
     `;
   }).join('');
@@ -496,9 +554,9 @@ function renderEx3Body() {
         ${q.post}
         <span id="ex3_hint_${q.id}" class="answer-hint"></span>
       </div>
-      <div style="display:flex; gap:5px;">
-        <button type="button" class="btn-audio" onclick="speakWord('${q.pair[0]}')">🔊 ${q.pair[0]}</button>
-        <button type="button" class="btn-audio" onclick="speakWord('${q.pair[1]}')">🔊 ${q.pair[1]}</button>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-audio" onclick="speakWord('${q.pair[0]}', this)">🔊 ${q.pair[0]}</button>
+        <button type="button" class="btn-audio" onclick="speakWord('${q.pair[1]}', this)">🔊 ${q.pair[1]}</button>
       </div>
     </div>
   `).join('') + `</div>`;
@@ -517,23 +575,24 @@ function selectEx3(qid, word) {
 
 // --- EX 4: MATCHING ---
 function renderEx4Body() {
-  const optsHtml = `<option value="">-- Chọn phiên âm --</option>` +
-    DATA.ex4.options.map(o => `<option value="${o.k}">${o.k}. ${o.ipa}</option>`).join('');
-
-  return `<div class="match-grid">` + DATA.ex4.items.map(item => `
-    <div class="match-row" id="ex4_row_${item.id}">
-      <div class="match-word">
-        <span><strong>${item.id}.</strong> ${item.word}</span>
-        <button type="button" class="btn-audio" onclick="speakWord('${item.word}')">🔊</button>
+  return `<div class="match-grid">` + DATA.ex4.items.map(item => {
+    const optsHtml = `<option value="">-- Chọn phiên âm --</option>` +
+      DATA.ex4.options.map(o => `<option value="${o.k}" ${STATE.ex4[item.id] === o.k ? 'selected' : ''}>${o.k}. ${o.ipa}</option>`).join('');
+    return `
+      <div class="match-row" id="ex4_row_${item.id}">
+        <div class="match-word">
+          <span><strong>${item.id}.</strong> ${item.word}</span>
+          <button type="button" class="btn-audio" onclick="speakWord('${item.word}', this)">🔊</button>
+        </div>
+        <div style="display:flex; align-items:center;">
+          <select class="styled-select" id="ex4_sel_${item.id}" onchange="selectEx4(${item.id}, this.value)">
+            ${optsHtml}
+          </select>
+          <span id="ex4_hint_${item.id}" class="answer-hint"></span>
+        </div>
       </div>
-      <div>
-        <select class="styled-select" id="ex4_sel_${item.id}" onchange="selectEx4(${item.id}, this.value)">
-          ${optsHtml}
-        </select>
-        <span id="ex4_hint_${item.id}" class="answer-hint"></span>
-      </div>
-    </div>
-  `).join('') + `</div>`;
+    `;
+  }).join('') + `</div>`;
 }
 
 function selectEx4(id, val) {
@@ -543,48 +602,76 @@ function selectEx4(id, val) {
   updateGlobalProgress();
 }
 
-// --- EX 5: COMPLETE THE WORDS ---
+// --- EX 5: COMPLETE THE WORDS (SELECT OPTIONS DIRECTLY, NO EXTRA HINTS, NO DUPLICATE 'r') ---
 function renderEx5Body() {
   const chips = DATA.ex5.box.map(sp => `<span class="bank-chip" style="cursor:default;">${sp}</span>`).join('');
-  const cards = DATA.ex5.items.map(it => `
-    <div class="complete-card" id="ex5_card_${it.id}">
-      <div>
-        <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">${it.id}.</span>
-        <span class="word-stem">
-          ${it.pre}<input type="text" class="vowel-input" maxlength="3" id="ex5_inp_${it.id}"
-            value="${STATE.ex5[it.id] || ''}"
-            placeholder=".."
-            oninput="inputEx5(${it.id}, this.value)" />${it.post}
-        </span>
-        ${it.hint ? `<small style="color:var(--text-muted); display:block;">${it.hint}</small>` : ''}
-        <span id="ex5_hint_${it.id}" class="answer-hint"></span>
+  const cards = DATA.ex5.items.map(it => {
+    const picked = STATE.ex5[it.id] || '';
+    return `
+      <div class="complete-card" id="ex5_card_${it.id}">
+        <div class="complete-card-top">
+          <div class="complete-word-line">
+            <span class="complete-num">${it.id}.</span>
+            <span class="word-stem">
+              <span>${it.pre}</span><span class="vowel-slot ${picked ? 'filled' : ''}" id="ex5_slot_${it.id}">${picked || '?'}</span><span>${it.post}</span>
+            </span>
+            <span id="ex5_hint_${it.id}" class="answer-hint"></span>
+          </div>
+          <button type="button" class="btn-audio" onclick="speakWord('${it.full}', this)" title="Nghe phát âm từ">🔊</button>
+        </div>
+        <div class="vowel-choices-row">
+          ${it.choices.map(ch => `
+            <button type="button"
+                    class="vowel-choice-btn ${picked === ch ? 'selected' : ''}"
+                    id="ex5_opt_${it.id}_${ch}"
+                    onclick="selectEx5(${it.id}, '${ch}')">${ch}</button>
+          `).join('')}
+        </div>
       </div>
-      <button type="button" class="btn-audio" onclick="speakWord('${it.full}')" title="Nghe từ gợi ý">🔊</button>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   return `
     <div class="word-bank">
-      <span class="word-bank-label">Word Box:</span>
+      <span class="word-bank-label">Vowel Options:</span>
       ${chips}
-      <small style="color:var(--text-muted); margin-left:8px;">(*Lưu ý câu 18 "brother" điền chữ cái <strong>o</strong> phát âm là /ʌ/)</small>
     </div>
     <div class="complete-grid">${cards}</div>
   `;
 }
 
-function inputEx5(id, val) {
-  const clean = val.trim().toLowerCase();
-  if (clean) STATE.ex5[id] = clean;
-  else delete STATE.ex5[id];
-  document.getElementById(`ex5_card_${id}`).classList.remove('is-correct', 'is-wrong');
+function selectEx5(id, choice) {
+  if (STATE.ex5[id] === choice) {
+    delete STATE.ex5[id];
+  } else {
+    STATE.ex5[id] = choice;
+  }
+  const picked = STATE.ex5[id] || '';
+  const item = DATA.ex5.items.find(x => x.id === id);
+  const slot = document.getElementById(`ex5_slot_${id}`);
+  const card = document.getElementById(`ex5_card_${id}`);
+  const hint = document.getElementById(`ex5_hint_${id}`);
+
+  if (slot) {
+    slot.textContent = picked || '?';
+    slot.classList.toggle('filled', Boolean(picked));
+  }
+  if (card) card.classList.remove('is-correct', 'is-wrong');
+  if (hint) hint.textContent = '';
+
+  if (item) {
+    item.choices.forEach(ch => {
+      const btn = document.getElementById(`ex5_opt_${id}_${ch}`);
+      if (btn) btn.classList.toggle('selected', ch === picked);
+    });
+  }
   updateGlobalProgress();
 }
 
 // --- EX 6: MINIMAL PAIRS ---
 function renderEx6Body() {
   const modeBar = `
-    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
       <div class="mode-switch">
         <button type="button" class="${STATE.ex6Mode === 'auto' ? 'active' : ''}" onclick="setEx6Mode('auto')">🎧 Tự luyện nghe (Máy đọc ngẫu nhiên)</button>
         <button type="button" class="${STATE.ex6Mode === 'teacher' ? 'active' : ''}" onclick="setEx6Mode('teacher')">👩‍🏫 Giáo viên đọc trên lớp</button>
@@ -598,8 +685,8 @@ function renderEx6Body() {
       <div style="display:flex; align-items:center; gap:8px;">
         <strong>${item.id}.</strong>
         ${STATE.ex6Mode === 'auto'
-          ? `<button type="button" class="btn-audio" onclick="speakWord(STATE.ex6Targets[${item.id}])">🔊 Nghe</button>`
-          : `<span style="font-size:0.8rem; color:var(--text-muted);">Nghe GV</span>`
+          ? `<button type="button" class="btn-audio" onclick="speakWord(STATE.ex6Targets[${item.id}], this)">🔊 Nghe</button>`
+          : `<span style="font-size:0.86rem; color:var(--text-muted);">Nghe GV</span>`
         }
       </div>
       <div class="inline-pair">
@@ -625,7 +712,7 @@ function shuffleEx6Audio() {
   initEx6Targets();
   STATE.ex6 = {};
   document.getElementById('body_ex6').innerHTML = renderEx6Body();
-  showToast('Đã tạo bộ âm thanh ngẫu nhiên mới cho Bài 6!');
+  showToast('🔀 Đã tạo bộ âm thanh ngẫu nhiên mới cho Bài 6!');
 }
 
 function selectEx6(id, word) {
@@ -658,7 +745,7 @@ function renderEx7Body() {
           ${wordsHtml}
           <span id="ex7_hint_${item.id}" class="answer-hint"></span>
         </div>
-        <button type="button" class="btn-audio" onclick="speakWord('${item.sentence.replace(/'/g, "\\'")}')">🔊</button>
+        <button type="button" class="btn-audio" onclick="speakWord('${item.sentence.replace(/'/g, "\\'")}', this)">🔊</button>
       </div>
     `;
   }).join('') + `</div>`;
@@ -710,9 +797,9 @@ function selectEx8(id, val) {
 function renderEx9Body() {
   return `<div class="sentence-list">` + DATA.ex9.map(it => `
     <div class="sentence-row" id="ex9_row_${it.id}">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span><strong>${it.id}.</strong> ${it.html}</span>
-        <button type="button" class="btn-audio" onclick="speakWord('${it.bold}')">🔊 ${it.bold}</button>
+        <button type="button" class="btn-audio" onclick="speakWord('${it.bold}', this)">🔊 ${it.bold}</button>
       </div>
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
         <div class="phoneme-choice-group">
@@ -777,7 +864,7 @@ function renderEx11Body() {
       <div class="challenge-top">
         <div><strong>${idx + 1}.</strong> ${s}</div>
         <div class="challenge-actions">
-          <button type="button" class="btn-audio" onclick="speakWord('${s.replace(/'/g, "\\'")}')">🔊 Nghe mẫu</button>
+          <button type="button" class="btn-audio" onclick="speakWord('${s.replace(/'/g, "\\'")}', this)">🔊 Nghe mẫu</button>
           <button type="button" class="btn-mic" id="micBtn_${idx}" onclick="practiceSpeaking(${idx})">🎙️ Luyện đọc</button>
         </div>
       </div>
@@ -787,19 +874,19 @@ function renderEx11Body() {
 
   const extraRows = PHONEMES.map((ph, i) => `
     <tr id="ex11_tr_${i}">
-      <td style="width:130px; font-weight:800; font-size:1.05rem; color:var(--primary);">${ph}</td>
+      <td style="width:140px; font-family:var(--font-mono); font-weight:800; font-size:1.18rem; color:var(--accent);">${ph}</td>
       <td>
         <input type="text" class="extra-input" placeholder="Nhập ít nhất 2 từ cách nhau bằng dấu phẩy (VD: green, sheep)..."
                value="${STATE.ex11Extra[ph] || ''}"
                oninput="STATE.ex11Extra['${ph}'] = this.value; updateGlobalProgress();" />
-        <div id="ex11_hint_${i}" class="answer-hint" style="margin-top:4px;"></div>
+        <div id="ex11_hint_${i}" class="answer-hint" style="margin-top:5px;"></div>
       </td>
     </tr>
   `).join('');
 
   return `
     <div>${sentencesHtml}</div>
-    <h3 style="margin-top:24px; font-size:1.08rem; color:var(--primary);">⭐ Extra Challenge: Find at least TWO words containing each target sound in the sentences above</h3>
+    <h3 style="margin-top:26px; font-family:var(--font-display); font-size:1.22rem; color:var(--accent);">⭐ Extra Challenge: Find at least TWO words containing each target sound in the sentences above</h3>
     <table class="extra-table">
       <thead><tr><th>Target Sound</th><th>Your Words (Ít nhất 2 từ trong 10 câu trên)</th></tr></thead>
       <tbody>${extraRows}</tbody>
@@ -842,7 +929,267 @@ function practiceSpeaking(idx) {
   rec.start();
 }
 
-// --- 5. GRADING ENGINE ---
+// --- 5. SUBMISSION & CHECK HISTORY ENGINE (LOCALSTORAGE) ---
+function loadHistory() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHistoryList(list) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list.slice(0, 80)));
+  } catch {
+    // Ignore storage quota errors gracefully
+  }
+  updateHistoryBadge(true);
+}
+
+function captureStateSnapshot(exId = null) {
+  const clone = (obj) => JSON.parse(JSON.stringify(obj));
+  if (exId !== null) {
+    const map = {
+      1: { ex1: clone(STATE.ex1) },
+      2: { ex2: clone(STATE.ex2) },
+      3: { ex3: clone(STATE.ex3) },
+      4: { ex4: clone(STATE.ex4) },
+      5: { ex5: clone(STATE.ex5) },
+      6: { ex6: clone(STATE.ex6), ex6Targets: clone(STATE.ex6Targets), ex6Mode: STATE.ex6Mode },
+      7: { ex7: clone(STATE.ex7) },
+      8: { ex8: clone(STATE.ex8) },
+      9: { ex9: clone(STATE.ex9) },
+      10: { ex10: clone(STATE.ex10) },
+      11: { ex11Extra: clone(STATE.ex11Extra) }
+    };
+    return map[exId] || {};
+  }
+  return {
+    ex1: clone(STATE.ex1),
+    ex2: clone(STATE.ex2),
+    ex3: clone(STATE.ex3),
+    ex4: clone(STATE.ex4),
+    ex5: clone(STATE.ex5),
+    ex6: clone(STATE.ex6),
+    ex6Targets: clone(STATE.ex6Targets),
+    ex6Mode: STATE.ex6Mode,
+    ex7: clone(STATE.ex7),
+    ex8: clone(STATE.ex8),
+    ex9: clone(STATE.ex9),
+    ex10: clone(STATE.ex10),
+    ex11Extra: clone(STATE.ex11Extra)
+  };
+}
+
+function recordHistoryEntry({ type, exId = null, title, correct, total, breakdown = null }) {
+  const name = (document.getElementById('studentName')?.value || '').trim();
+  const cls = (document.getElementById('studentClass')?.value || '').trim();
+  const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+
+  const entry = {
+    id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+    type, // 'full' | 'single'
+    exId,
+    title,
+    studentName: name || 'Học sinh',
+    studentClass: cls || '',
+    correct,
+    total,
+    score10,
+    createdAt: new Date().toISOString(),
+    breakdown,
+    snapshot: captureStateSnapshot(exId)
+  };
+
+  const list = loadHistory();
+  list.unshift(entry);
+  saveHistoryList(list);
+  if (document.getElementById('historyModal')?.classList.contains('open')) {
+    renderHistoryList();
+  }
+}
+
+function formatViTimestamp(iso) {
+  try {
+    const d = new Date(iso);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} · ${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  } catch {
+    return iso;
+  }
+}
+
+function updateHistoryBadge(animate = false) {
+  const badge = document.getElementById('historyCountBadge');
+  if (!badge) return;
+  const count = loadHistory().length;
+  badge.textContent = String(count);
+  if (animate) {
+    badge.classList.remove('bump');
+    void badge.offsetWidth;
+    badge.classList.add('bump');
+  }
+}
+
+function openHistoryModal() {
+  renderHistoryList();
+  document.getElementById('historyModal').classList.add('open');
+}
+
+function closeHistoryModal() {
+  document.getElementById('historyModal').classList.remove('open');
+}
+
+function setHistoryFilter(filter) {
+  STATE.historyFilter = filter;
+  document.querySelectorAll('#historyFilters .filter-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === filter);
+  });
+  renderHistoryList();
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderHistoryList() {
+  const all = loadHistory();
+  const totalEl = document.getElementById('hStatTotal');
+  const bestEl = document.getElementById('hStatBest');
+  const latestEl = document.getElementById('hStatLatest');
+
+  if (totalEl) totalEl.textContent = `${all.length} lần`;
+
+  const fullSubmissions = all.filter(x => x.type === 'full');
+  if (bestEl) {
+    if (fullSubmissions.length > 0) {
+      const best = Math.max(...fullSubmissions.map(x => parseFloat(x.score10) || 0));
+      bestEl.textContent = `${best.toFixed(1)} / 10`;
+    } else if (all.length > 0) {
+      const bestSingle = Math.max(...all.map(x => parseFloat(x.score10) || 0));
+      bestEl.textContent = `${bestSingle.toFixed(1)} đ (lẻ)`;
+    } else {
+      bestEl.textContent = '—';
+    }
+  }
+
+  if (latestEl) {
+    latestEl.textContent = all.length > 0 ? formatViTimestamp(all[0].createdAt).split(' · ')[0] : '—';
+  }
+
+  const filtered = STATE.historyFilter === 'all'
+    ? all
+    : all.filter(x => x.type === STATE.historyFilter);
+
+  const container = document.getElementById('historyListContainer');
+  if (!container) return;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="history-empty">
+        <img src="${STICKER_GIFS.books}" alt="" width="64" height="64" />
+        <p><strong>Chưa có lịch sử nào trong mục này!</strong><br/>Mỗi khi em bấm <strong>✓ Kiểm tra bài</strong> hoặc <strong>✅ Nộp bài &amp; Chấm điểm</strong>, kết quả sẽ được lưu tự động tại đây.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(item => {
+    const isFull = item.type === 'full';
+    const studentTag = `${escapeHtml(item.studentName)}${item.studentClass ? ' · Lớp ' + escapeHtml(item.studentClass) : ''}`;
+    const breakdownHtml = isFull && Array.isArray(item.breakdown)
+      ? `<div class="h-breakdown-grid">
+          ${item.breakdown.map(b => `
+            <span class="h-mini-pill ${b.correct === b.total ? 'perfect' : ''}">
+              B${b.exId}: ${b.correct}/${b.total}
+            </span>
+          `).join('')}
+        </div>`
+      : '';
+
+    return `
+      <div class="history-item-card ${isFull ? 'type-full' : 'type-single'}">
+        <div class="h-item-top">
+          <div>
+            <span class="h-type-badge ${isFull ? 'badge-full' : 'badge-single'}">
+              ${isFull ? '🏆 Nộp toàn bộ' : `📝 Kiểm tra Bài ${item.exId}`}
+            </span>
+            <div class="h-item-title">${escapeHtml(item.title)}</div>
+            <div class="h-item-meta">🕒 ${formatViTimestamp(item.createdAt)} &nbsp;•&nbsp; 👨‍🎓 ${studentTag}</div>
+          </div>
+          <div class="h-score-box">
+            <div class="h-score-ten">${item.score10}/10</div>
+            <div class="h-score-raw">${item.correct}/${item.total} câu đúng</div>
+          </div>
+        </div>
+        ${breakdownHtml}
+        <div class="h-item-actions">
+          <button type="button" class="btn-mini-action" onclick="restoreHistoryAttempt('${item.id}')">
+            🔄 Xem &amp; Khôi phục bài làm
+          </button>
+          <button type="button" class="btn-mini-action del" onclick="deleteHistoryItem('${item.id}')" title="Xóa mục này">
+            🗑️ Xóa
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function restoreHistoryAttempt(entryId) {
+  const list = loadHistory();
+  const item = list.find(x => x.id === entryId);
+  if (!item || !item.snapshot) return;
+
+  const snap = item.snapshot;
+  Object.keys(snap).forEach(k => {
+    STATE[k] = JSON.parse(JSON.stringify(snap[k]));
+  });
+
+  renderAllExercises();
+  updateGlobalProgress();
+
+  if (item.type === 'full') {
+    for (let i = 1; i <= 11; i++) gradeExercise(i, true);
+    closeHistoryModal();
+    showToast(`✅ Đã khôi phục toàn bộ bài làm lúc ${formatViTimestamp(item.createdAt)}!`);
+  } else if (item.exId) {
+    gradeExercise(item.exId, true);
+    closeHistoryModal();
+    jumpToExercise(item.exId);
+    showToast(`✅ Đã khôi phục và hiển thị Bài ${item.exId}!`);
+  }
+}
+
+function deleteHistoryItem(entryId) {
+  const list = loadHistory().filter(x => x.id !== entryId);
+  saveHistoryList(list);
+  renderHistoryList();
+  showToast('🗑️ Đã xóa một mục khỏi lịch sử.');
+}
+
+function clearAllHistory() {
+  const list = loadHistory();
+  if (list.length === 0) {
+    showToast('Lịch sử hiện đang trống.');
+    return;
+  }
+  if (!confirm('Em có chắc muốn xóa toàn bộ lịch sử nộp bài và kiểm tra không?')) return;
+  localStorage.removeItem(STORAGE_KEYS.HISTORY);
+  updateHistoryBadge(false);
+  renderHistoryList();
+  showToast('🧹 Đã xóa toàn bộ lịch sử làm bài!');
+}
+
+// --- 6. GRADING ENGINE ---
 function gradeExercise(exId, silent = false) {
   let correct = 0;
   let total = 0;
@@ -853,6 +1200,7 @@ function gradeExercise(exId, silent = false) {
       const userAns = STATE.ex1[q.id];
       ['A', 'B', 'C', 'D'].forEach(k => {
         const el = document.getElementById(`ex1_opt_${q.id}_${k}`);
+        if (!el) return;
         el.classList.remove('is-correct', 'is-wrong');
         if (k === q.ans) el.classList.add('is-correct');
         else if (userAns === k && userAns !== q.ans) el.classList.add('is-wrong');
@@ -883,9 +1231,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex3_hint_${q.id}`);
       const ok = STATE.ex3[q.id] === q.ans;
       if (ok) correct++;
-      row.classList.toggle('is-correct', ok);
-      row.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓ Đúng' : `✗ Đáp án: ${q.ans}`;
+      if (row) {
+        row.classList.toggle('is-correct', ok);
+        row.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓ Đúng' : `✗ Đáp án: ${q.ans}`;
     });
   }
 
@@ -896,9 +1246,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex4_hint_${it.id}`);
       const ok = STATE.ex4[it.id] === it.ans;
       if (ok) correct++;
-      row.classList.toggle('is-correct', ok);
-      row.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓' : `→ ${it.ans}`;
+      if (row) {
+        row.classList.toggle('is-correct', ok);
+        row.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓' : `→ ${it.ans}`;
     });
   }
 
@@ -910,9 +1262,11 @@ function gradeExercise(exId, silent = false) {
       const val = (STATE.ex5[it.id] || '').trim().toLowerCase();
       const ok = it.ans.includes(val);
       if (ok) correct++;
-      card.classList.toggle('is-correct', ok);
-      card.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓' : `→ ${it.ans[0]}`;
+      if (card) {
+        card.classList.toggle('is-correct', ok);
+        card.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓' : `→ ${it.ans[0]}`;
     });
   }
 
@@ -929,9 +1283,11 @@ function gradeExercise(exId, silent = false) {
         const target = STATE.ex6Targets[it.id];
         const ok = STATE.ex6[it.id] === target;
         if (ok) correct++;
-        card.classList.toggle('is-correct', ok);
-        card.classList.toggle('is-wrong', !ok);
-        hint.textContent = ok ? '✓' : `→ ${target}`;
+        if (card) {
+          card.classList.toggle('is-correct', ok);
+          card.classList.toggle('is-wrong', !ok);
+        }
+        if (hint) hint.textContent = ok ? '✓' : `→ ${target}`;
       });
     }
   }
@@ -944,9 +1300,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex7_hint_${it.id}`);
       const hasValid = picked.length > 0 && picked.every(w => it.valid.includes(w));
       if (hasValid) correct++;
-      row.classList.toggle('is-correct', hasValid);
-      row.classList.toggle('is-wrong', !hasValid);
-      hint.textContent = hasValid ? '✓ Chính xác!' : `→ Từ chứa âm ${it.sound}: ${it.valid.join(', ')}`;
+      if (row) {
+        row.classList.toggle('is-correct', hasValid);
+        row.classList.toggle('is-wrong', !hasValid);
+      }
+      if (hint) hint.textContent = hasValid ? '✓ Chính xác!' : `→ ${it.valid.join(', ')}`;
     });
   }
 
@@ -957,9 +1315,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex8_hint_${it.id}`);
       const ok = STATE.ex8[it.id] === it.ans;
       if (ok) correct++;
-      row.classList.toggle('is-correct', ok);
-      row.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓' : `→ ${it.ans}`;
+      if (row) {
+        row.classList.toggle('is-correct', ok);
+        row.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓' : `→ ${it.ans}`;
     });
   }
 
@@ -970,9 +1330,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex9_hint_${it.id}`);
       const ok = STATE.ex9[it.id] === it.ans;
       if (ok) correct++;
-      row.classList.toggle('is-correct', ok);
-      row.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓' : `→ ${it.ans}`;
+      if (row) {
+        row.classList.toggle('is-correct', ok);
+        row.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓' : `→ ${it.ans}`;
     });
   }
 
@@ -984,9 +1346,11 @@ function gradeExercise(exId, silent = false) {
       const hint = document.getElementById(`ex10_hint_${b.blankId}`);
       const ok = STATE.ex10[b.blankId] === b.ans;
       if (ok) correct++;
-      lineEl.classList.toggle('is-correct', ok);
-      lineEl.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok ? '✓' : `→ ${b.ans}`;
+      if (lineEl) {
+        lineEl.classList.toggle('is-correct', ok);
+        lineEl.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) hint.textContent = ok ? '✓' : `→ ${b.ans}`;
     });
   }
 
@@ -1000,11 +1364,15 @@ function gradeExercise(exId, silent = false) {
       if (ok) correct++;
       const tr = document.getElementById(`ex11_tr_${i}`);
       const hint = document.getElementById(`ex11_hint_${i}`);
-      tr.classList.toggle('is-correct', ok);
-      tr.classList.toggle('is-wrong', !ok);
-      hint.textContent = ok
-        ? `✓ Tuyệt vời (${uniqueValid.join(', ')})`
-        : `Gợi ý từ đúng: ${DATA.ex11.poolBySound[ph].slice(0, 4).join(', ')}`;
+      if (tr) {
+        tr.classList.toggle('is-correct', ok);
+        tr.classList.toggle('is-wrong', !ok);
+      }
+      if (hint) {
+        hint.textContent = ok
+          ? `✓ Tuyệt vời (${uniqueValid.join(', ')})`
+          : `Đáp án mẫu: ${DATA.ex11.poolBySound[ph].slice(0, 3).join(', ')}`;
+      }
     });
   }
 
@@ -1012,11 +1380,24 @@ function gradeExercise(exId, silent = false) {
   const fb = document.getElementById(`feedback_ex${exId}`);
   const tab = document.getElementById(`tabBtn_${exId}`);
   if (pill) pill.textContent = `Điểm: ${correct} / ${total}`;
-  if (fb) fb.textContent = `Kết quả Bài ${exId}: Đúng ${correct}/${total} câu.`;
-  if (tab && correct === total) tab.classList.add('completed');
+  if (fb) fb.textContent = `Kết quả Bài ${exId}: Đúng ${correct}/${total} câu (Đã lưu vào 📜 Lịch sử).`;
+  if (tab) tab.classList.toggle('completed', correct === total);
 
   if (!silent) {
-    showToast(`Bài ${exId}: Đúng ${correct}/${total} câu!`);
+    const meta = EX_TITLES[exId - 1];
+    recordHistoryEntry({
+      type: 'single',
+      exId,
+      title: `Bài ${exId}: ${meta ? meta.short.replace(/^Ex \d+:\s*/, '') : ''}`,
+      correct,
+      total
+    });
+    if (correct === total && total > 0) {
+      launchConfetti(45);
+      showToast(`🎉 Xuất sắc! Bài ${exId} đúng tuyệt đối ${correct}/${total} câu! (Đã lưu lịch sử)`);
+    } else {
+      showToast(`📝 Bài ${exId}: Đúng ${correct}/${total} câu — Đã lưu vào Lịch sử!`);
+    }
   }
   return { correct, total };
 }
@@ -1024,25 +1405,53 @@ function gradeExercise(exId, silent = false) {
 function gradeAllExercises() {
   let grandCorrect = 0;
   let grandTotal = 0;
+  const breakdown = [];
+
   for (let i = 1; i <= 11; i++) {
     const res = gradeExercise(i, true);
     grandCorrect += res.correct;
     grandTotal += res.total;
+    breakdown.push({
+      exId: i,
+      short: EX_TITLES[i - 1].short,
+      correct: res.correct,
+      total: res.total
+    });
   }
-  const tenScale = ((grandCorrect / grandTotal) * 10).toFixed(1);
+
+  const numScore = grandTotal > 0 ? (grandCorrect / grandTotal) * 10 : 0;
+  const tenScale = numScore.toFixed(1);
   const name = document.getElementById('studentName').value.trim();
   const cls = document.getElementById('studentClass').value.trim();
 
+  recordHistoryEntry({
+    type: 'full',
+    exId: null,
+    title: 'Nộp toàn bộ 11 bài tập Unit 7',
+    correct: grandCorrect,
+    total: grandTotal,
+    breakdown
+  });
+
   document.getElementById('modalStudentInfo').textContent =
-    name ? `Kết quả của ${name}${cls ? ' - Lớp ' + cls : ''}` : 'Chúc mừng em đã hoàn thành bài ôn tập!';
+    name ? `Kết quả của ${name}${cls ? ' – Lớp ' + cls : ''}` : 'Chúc mừng em đã hoàn thành bài ôn tập!';
   document.getElementById('modalScorePoint').textContent = `${tenScale}`;
   document.getElementById('modalScoreRaw').textContent = `${grandCorrect} / ${grandTotal} ý đúng`;
 
-  let msg = 'Em hãy xem lại các câu tô đỏ để ghi nhớ cách phát âm chuẩn nhé!';
-  if (tenScale >= 9) msg = 'Xuất sắc! Em nắm rất vững 6 nguyên âm của Unit 7! 🌟';
-  else if (tenScale >= 7.5) msg = 'Làm tốt lắm! Chỉ còn một vài từ dễ nhầm lẫn nhỏ thôi! 👍';
+  const stickerImg = document.getElementById('modalStickerGif');
+  let msg = 'Em hãy xem lại các câu tô đỏ để ghi nhớ cách phát âm chuẩn nhé! 💪';
+  if (numScore >= 9) {
+    msg = 'Xuất sắc! Em nắm cực vững cả 6 nguyên âm của Unit 7! 🏆';
+    if (stickerImg) stickerImg.src = STICKER_GIFS.trophy;
+    launchConfetti(90);
+  } else if (numScore >= 7.5) {
+    msg = 'Làm tốt lắm! Chỉ còn vài từ dễ nhầm lẫn nhỏ thôi! 🌟';
+    if (stickerImg) stickerImg.src = STICKER_GIFS.starStruck;
+    launchConfetti(55);
+  } else {
+    if (stickerImg) stickerImg.src = STICKER_GIFS.biceps;
+  }
   document.getElementById('modalFeedbackMsg').textContent = msg;
-
   document.getElementById('resultModal').classList.add('open');
 }
 
@@ -1066,7 +1475,7 @@ function resetSingleExercise(id) {
   updateGlobalProgress();
 }
 
-// --- 6. PROGRESS TRACKER ---
+// --- 7. PROGRESS TRACKER & CONFETTI CELEBRATION ---
 function updateGlobalProgress() {
   const answered =
     Object.keys(STATE.ex1).length +
@@ -1087,20 +1496,100 @@ function updateGlobalProgress() {
   document.getElementById('globalProgressText').textContent = `${pct}% (${answered}/${totalItems})`;
 }
 
-// --- 7. TOAST & UTILITIES ---
+function launchConfetti(count = 60) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const canvas = document.getElementById('confettiCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#38bdf8', '#fbbf24', '#34d399', '#fb7185', '#2dd4bf', '#f8fafc'];
+  const pieces = Array.from({ length: count }, () => ({
+    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+    y: window.innerHeight * 0.28,
+    vx: (Math.random() - 0.5) * 13,
+    vy: -Math.random() * 12 - 4,
+    size: 6 + Math.random() * 6,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.24,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    alpha: 1
+  }));
+
+  let frame = 0;
+  function tick() {
+    frame++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.34;
+      p.rot += p.vrot;
+      if (frame > 55) p.alpha -= 0.025;
+      if (p.alpha > 0 && p.y < canvas.height + 30) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        ctx.restore();
+      }
+    });
+    if (alive && frame < 120) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  requestAnimationFrame(tick);
+}
+
+// --- 8. TOAST, PROFILE PERSISTENCE & INITIALIZATION ---
 function showToast(msg) {
   const t = document.getElementById('toastMsg');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2600);
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function loadSavedProfile() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
+    if (!raw) return;
+    const prof = JSON.parse(raw);
+    if (prof.name) document.getElementById('studentName').value = prof.name;
+    if (prof.cls) document.getElementById('studentClass').value = prof.cls;
+  } catch {
+    // ignore
+  }
+}
+
+function bindProfilePersistence() {
+  const save = () => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify({
+        name: document.getElementById('studentName').value,
+        cls: document.getElementById('studentClass').value
+      }));
+    } catch {
+      // ignore
+    }
+  };
+  document.getElementById('studentName').addEventListener('input', save);
+  document.getElementById('studentClass').addEventListener('input', save);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('studentDate').valueAsDate = new Date();
+  loadSavedProfile();
+  bindProfilePersistence();
   initEx6Targets();
   renderTabs();
   renderAllExercises();
   updateGlobalProgress();
+  updateHistoryBadge(false);
 
   document.getElementById('btnToggleViewMode').addEventListener('click', (e) => {
     STATE.viewAll = !STATE.viewAll;
@@ -1112,11 +1601,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('btnCheckAll').addEventListener('click', gradeAllExercises);
+  document.getElementById('btnOpenHistory').addEventListener('click', openHistoryModal);
+
+  document.getElementById('historyModal').addEventListener('click', (e) => {
+    if (e.target.id === 'historyModal') closeHistoryModal();
+  });
+  document.getElementById('resultModal').addEventListener('click', (e) => {
+    if (e.target.id === 'resultModal') closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeHistoryModal();
+      closeModal();
+    }
+  });
 
   document.getElementById('btnResetAll').addEventListener('click', () => {
-    if (!confirm('Em có chắc muốn xóa toàn bộ câu trả lời để làm lại từ đầu không?')) return;
+    if (!confirm('Em có chắc muốn xóa toàn bộ câu trả lời hiện tại để làm lại từ đầu không? (Lịch sử đã lưu vẫn được giữ nguyên)')) return;
     for (let i = 1; i <= 11; i++) resetSingleExercise(i);
-    showToast('Đã làm mới toàn bộ bài tập!');
+    showToast('🔄 Đã làm mới bài tập! Lịch sử các lần nộp vẫn được lưu.');
   });
 
   document.getElementById('btnShareLink').addEventListener('click', () => {
