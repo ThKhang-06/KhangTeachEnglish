@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 7 – Pronunciation Review | Vowel Sounds Interactive Worksheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Top Progress & Share Bar -->
+  <header class="sticky-bar">
+    <div class="sticky-bar-inner">
+      <div class="brand-mini">
+        <span class="brand-badge">UNIT 7</span>
+        <span>Pronunciation Review</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="globalProgressFill"></div>
+        </div>
+        <span class="progress-text" id="globalProgressText">0% Completed</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-secondary" id="btnShareLink" title="Copy link bài tập cho học sinh">
+          🔗 Copy Link
+        </button>
+        <button class="btn btn-success" id="btnCheckAll">
+          ✅ Nộp bài & Chấm điểm
+        </button>
+        <button class="btn btn-outline" id="btnResetAll" title="Làm lại từ đầu">
+          🔄 Làm lại
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <span class="hero-eyebrow">Interactive English Phonetics Worksheet</span>
+      <h1 class="hero-title">UNIT 7 – PRONUNCIATION REVIEW</h1>
+      <p class="hero-subtitle">
+        Target Vowel Sounds: <strong>/iː/ – /ɪ/ – /e/ – /æ/ – /ʌ/ – /ɑː/</strong> &nbsp;|&nbsp; Bấm vào từng âm bên dưới để nghe phát âm mẫu!
+      </p>
+
+      <div class="phoneme-strip">
+        <div class="phoneme-chip" onclick="speakWord('sheep')">
+          <div>
+            <div class="phoneme-symbol">/iː/</div>
+            <div class="phoneme-example">sh<strong>ee</strong>p, gr<strong>ee</strong>n</div>
+          </div>
+          <span>🔊</span>
+        </div>
+        <div class="phoneme-chip" onclick="speakWord('ship')">
+          <div>
+            <div class="phoneme-symbol">/ɪ/</div>
+            <div class="phoneme-example">sh<strong>i</strong>p, f<strong>i</strong>sh</div>
+          </div>
+          <span>🔊</span>
+        </div>
+        <div class="phoneme-chip" onclick="speakWord('bed')">
+          <div>
+            <div class="phoneme-symbol">/e/</div>
+            <div class="phoneme-example">b<strong>e</strong>d, p<strong>e</strong>n</div>
+          </div>
+          <span>🔊</span>
+        </div>
+        <div class="phoneme-chip" onclick="speakWord('cat')">
+          <div>
+            <div class="phoneme-symbol">/æ/</div>
+            <div class="phoneme-example">c<strong>a</strong>t, bl<strong>a</strong>ck</div>
+          </div>
+          <span>🔊</span>
+        </div>
+        <div class="phoneme-chip" onclick="speakWord('cup')">
+          <div>
+            <div class="phoneme-symbol">/ʌ/</div>
+            <div class="phoneme-example">c<strong>u</strong>p, m<strong>o</strong>ther</div>
+          </div>
+          <span>🔊</span>
+        </div>
+        <div class="phoneme-chip" onclick="speakWord('car')">
+          <div>
+            <div class="phoneme-symbol">/ɑː/</div>
+            <div class="phoneme-example">c<strong>ar</strong>, p<strong>ar</strong>k</div>
+          </div>
+          <span>🔊</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Info -->
+    <section class="student-info-card">
+      <div class="input-group">
+        <label for="studentName">Student's Full Name (Họ và tên)</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." />
+      </div>
+      <div class="input-group">
+        <label for="studentClass">Class (Lớp)</label>
+        <input type="text" id="studentClass" placeholder="Ví dụ: 7A1..." />
+      </div>
+      <div class="input-group">
+        <label for="studentDate">Date (Ngày làm bài)</label>
+        <input type="date" id="studentDate" />
+      </div>
+      <div class="input-group">
+        <label>Chế độ hiển thị</label>
+        <button class="btn btn-outline" id="btnToggleViewMode" style="width:100%">
+          📋 Xem tất cả bài tập cùng lúc
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Navigation Tabs -->
+    <nav class="nav-tabs" id="exerciseTabs"></nav>
+
+    <!-- All 11 Exercises Container -->
+    <div id="exercisesWrapper"></div>
+  </main>
+
+  <!-- Result Summary Modal -->
+  <div class="summary-modal-backdrop" id="resultModal">
+    <div class="summary-modal">
+      <span class="ex-badge">KẾT QUẢ BÀI LÀM</span>
+      <h2 id="modalStudentInfo" style="margin-top:6px; font-size:1.35rem;">Chúc mừng em đã hoàn thành!</h2>
+      <div class="score-circle">
+        <span class="big-num" id="modalScorePoint">0/10</span>
+        <span class="sub-num" id="modalScoreRaw">0 / 0 câu đúng</span>
+      </div>
+      <p id="modalFeedbackMsg" style="color:var(--text-muted); margin-bottom:20px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="closeModal()">Xem chi tiết đáp án</button>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ In / Lưu PDF kết quả</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastMsg">Đã sao chép link bài tập!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
