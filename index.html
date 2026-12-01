@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi" data-motion="live">
+<html lang="vi" data-theme="dark" data-motion="live">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unit 7 – Pronunciation Review | Interactive English Phonetics</title>
-  <meta name="description" content="Bài tập tương tác luyện phát âm tiếng Anh Unit 7: 6 nguyên âm /iː/, /ɪ/, /e/, /æ/, /ʌ/, /ɑː/ kèm âm thanh, chấm điểm tự động và lưu lịch sử làm bài." />
+  <title>Pronunciation Hub – Unit 7, 8 &amp; 9 | Tác giả: Đặng Thái Khang</title>
+  <meta name="description" content="Hệ thống luyện phát âm tiếng Anh tương tác Unit 7, Unit 8 (/ɒ/ clock) và Unit 9 (/ɔː/ ball) kèm file nghe gốc, ghi âm luyện nói, chấm điểm và lưu lịch sử. Tác giả: Đặng Thái Khang - 0374726829." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
   <script>
     document.documentElement.classList.add('m-enter');
@@ -16,174 +16,439 @@
 </head>
 <body>
 
-  <!-- Ambient Classroom Background Glows (Zero Violet, Dusk Slate + Sky + Warm Amber) -->
+  <!-- Ambient Classroom Background Glows -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-sky"></div>
     <div class="ambient-orb orb-teal"></div>
     <div class="ambient-orb orb-amber"></div>
   </div>
 
-  <!-- Confetti Canvas for Celebrations -->
+  <!-- Confetti Canvas -->
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Top Progress, History & Action Bar -->
+  <!-- ========================================================================
+       STOREFRONT-STYLE STICKY TOP HEADER (WITH 3-BAR MENU + TOP CORNER LINKS)
+       ======================================================================== -->
   <header class="sticky-bar">
     <div class="sticky-bar-inner">
-      <div class="brand-mini">
-        <img class="mini-sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Owl mascot" width="32" height="32" />
-        <span class="brand-badge">UNIT 7</span>
-        <span class="brand-name">Pronunciation Lab</span>
+      <!-- Left: 3-Bar Hamburger Button + Brand -->
+      <div class="header-left-cluster">
+        <button type="button" class="btn-hamburger" id="btnOpenDrawer" onclick="openCategoryDrawer()" aria-label="Mở danh mục Unit và bài học" title="Mở danh mục">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="brand-mini" onclick="switchUnitView('home')" style="cursor:pointer;" title="Về Trang chủ Danh mục">
+          <img class="mini-sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Owl mascot" width="32" height="32" />
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-badge">ENGLISH LAB</span>
+              <span class="brand-name">Pronunciation Hub</span>
+            </div>
+            <div class="brand-author-mini">Tác giả: <strong>Đặng Thái Khang</strong> · 0374726829</div>
+          </div>
+        </div>
       </div>
 
-      <div class="progress-wrap" title="Tiến độ hoàn thành 11 bài tập">
+      <!-- Center: Global Progress -->
+      <div class="progress-wrap" title="Tiến độ hoàn thành bài tập">
         <div class="progress-track">
           <div class="progress-fill" id="globalProgressFill"></div>
         </div>
         <span class="progress-text" id="globalProgressText">0% (0/133)</span>
       </div>
 
+      <!-- Top-Right Corner Navigation & Actions -->
       <div class="top-actions">
-        <button class="btn btn-history" id="btnOpenHistory" type="button" title="Xem lịch sử nộp bài và kiểm tra từng bài">
+        <button type="button" class="btn btn-nav-pill active" id="topNavHome" onclick="switchUnitView('home')">
+          🏠 Trang chủ
+        </button>
+
+        <!-- Dropdown Chọn Unit -->
+        <div class="unit-dropdown-wrap" id="unitDropdownWrap">
+          <button type="button" class="btn btn-nav-pill" id="btnUnitDropdown" onclick="toggleUnitDropdown()">
+            📚 Chọn Unit ▾
+          </button>
+          <div class="unit-dropdown-menu" id="unitDropdownMenu">
+            <button type="button" onclick="switchUnitView('unit7'); closeUnitDropdown();">
+              <span class="ud-tag">Unit 7</span>
+              <span>6 Nguyên âm /iː/ – /ɑː/ (11 bài)</span>
+            </button>
+            <button type="button" onclick="switchUnitView('unit8'); closeUnitDropdown();">
+              <span class="ud-tag tag-u8">Unit 8</span>
+              <span>Âm /ɒ/ clock &amp; Ngữ điệu</span>
+            </button>
+            <button type="button" onclick="switchUnitView('unit9'); closeUnitDropdown();">
+              <span class="ud-tag tag-u9">Unit 9</span>
+              <span>Âm /ɔː/ ball &amp; Audio A60–A65</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-nav-pill" id="topNavAuthor" onclick="switchUnitView('author')">
+          👨‍🏫 Tác giả
+        </button>
+
+        <button type="button" class="btn btn-theme-toggle" id="btnThemeToggle" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">
+          <span class="theme-icon">☀️</span>
+        </button>
+
+        <button class="btn btn-history" id="btnOpenHistory" type="button" title="Xem lịch sử nộp bài">
           <span>📜 Lịch sử</span>
           <span class="history-count-badge" id="historyCountBadge">0</span>
         </button>
-        <button class="btn btn-secondary" id="btnShareLink" type="button" title="Copy link bài tập cho học sinh">
-          🔗 Copy Link
-        </button>
+
         <button class="btn btn-success" id="btnCheckAll" type="button">
-          ✅ Nộp bài &amp; Chấm điểm
-        </button>
-        <button class="btn btn-outline" id="btnResetAll" type="button" title="Làm lại từ đầu">
-          🔄 Làm lại
+          ✅ Nộp bài
         </button>
       </div>
     </div>
   </header>
 
+  <!-- ========================================================================
+       3-BAR HAMBURGER CATEGORY DRAWER (E-COMMERCE / CATALOG STYLE)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="categoryDrawer" onclick="if(event.target.id==='categoryDrawer') closeCategoryDrawer()">
+    <aside class="category-drawer" aria-label="Danh mục học tập">
+      <div class="drawer-head">
+        <div class="drawer-brand">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="" width="34" height="34" />
+          <div>
+            <strong>Danh Mục Bài Học</strong>
+            <span>Pronunciation Storefront</span>
+          </div>
+        </div>
+        <button type="button" class="btn-icon-close" onclick="closeCategoryDrawer()" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-group-label">KHÁM PHÁ CHUNG</div>
+        <button type="button" class="drawer-link" onclick="switchUnitView('home'); closeCategoryDrawer();">
+          <span>🏠</span>
+          <div>
+            <strong>Trang chủ &amp; Danh mục Unit</strong>
+            <small>Tổng quan các khóa luyện phát âm</small>
+          </div>
+        </button>
+        <button type="button" class="drawer-link" onclick="switchUnitView('author'); closeCategoryDrawer();">
+          <span>👨‍🏫</span>
+          <div>
+            <strong>Tác giả &amp; Liên hệ hỗ trợ</strong>
+            <small>Đặng Thái Khang · 0374726829</small>
+          </div>
+        </button>
+
+        <div class="drawer-group-label">DANH MỤC THEO TỪNG UNIT</div>
+        <button type="button" class="drawer-link unit-item" onclick="switchUnitView('unit7'); closeCategoryDrawer();">
+          <span class="dl-badge">U7</span>
+          <div>
+            <strong>Unit 7 – Review 6 Nguyên Âm</strong>
+            <small>/iː/ /ɪ/ /e/ /æ/ /ʌ/ /ɑː/ · 11 Bài tập</small>
+          </div>
+        </button>
+        <button type="button" class="drawer-link unit-item" onclick="switchUnitView('unit8'); closeCategoryDrawer();">
+          <span class="dl-badge u8">U8</span>
+          <div>
+            <strong>Unit 8 – Âm /ɒ/ (clock)</strong>
+            <small>Giảng bài, Minimal Pairs, Onwash, Nghe/Nói</small>
+          </div>
+        </button>
+        <button type="button" class="drawer-link unit-item" onclick="switchUnitView('unit9'); closeCategoryDrawer();">
+          <span class="dl-badge u9">U9</span>
+          <div>
+            <strong>Unit 9 – Âm /ɔː/ (ball)</strong>
+            <small>Audio gốc A60–A65, Radio 4, Ngạc nhiên</small>
+          </div>
+        </button>
+
+        <div class="drawer-group-label">TIỆN ÍCH HỌC VIÊN</div>
+        <button type="button" class="drawer-link" onclick="closeCategoryDrawer(); openHistoryModal();">
+          <span>📜</span>
+          <div>
+            <strong>Lịch sử Nộp bài &amp; Kiểm tra</strong>
+            <small>Xem lại điểm &amp; khôi phục bài làm</small>
+          </div>
+        </button>
+        <button type="button" class="drawer-link" id="drawerShareBtn" onclick="copyShareLink(); closeCategoryDrawer();">
+          <span>🔗</span>
+          <div>
+            <strong>Copy Link gửi học sinh</strong>
+            <small>Chia sẻ đường dẫn học trực tuyến 24/7</small>
+          </div>
+        </button>
+        <button type="button" class="drawer-link" onclick="resetCurrentUnitConfirm(); closeCategoryDrawer();">
+          <span>🔄</span>
+          <div>
+            <strong>Làm lại bài tập hiện tại</strong>
+            <small>Xóa đáp án để luyện lại từ đầu</small>
+          </div>
+        </button>
+      </div>
+
+      <div class="drawer-foot">
+        <div class="drawer-author-box">
+          <strong>© Đặng Thái Khang</strong>
+          <a href="tel:0374726829">📞 Hotline/Zalo: 0374726829</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
   <main class="container">
-    <!-- Hero Section with Hero Entrance & Classroom Stickers -->
-    <section class="hero-card" data-enter>
-      <div class="hero-grid">
+    <!-- ====================================================================
+         VIEW 0: STOREFRONT HOME / UNIT CATALOG (GIAO DIỆN CHUNG & CHỌN UNIT)
+         ==================================================================== -->
+    <section id="viewHome" class="view-panel">
+      <section class="hero-card" data-enter>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badges-row">
+              <span class="hero-eyebrow">
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" alt="" width="20" height="20" />
+                Ship or Sheep? Interactive Phonetics
+              </span>
+              <span class="diecut-sticker">
+                <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f451/512.gif" alt="" width="18" height="18" />
+                Tác giả: Đặng Thái Khang · 0374726829
+              </span>
+            </div>
+
+            <h1 class="hero-title">KHO HỌC LIỆU PHÁT ÂM TIẾNG ANH TƯƠNG TÁC</h1>
+            <p class="hero-subtitle">
+              Chọn ngay Unit bạn muốn học bên dưới — đầy đủ bài giảng lý thuyết khẩu hình, Minimal Pairs, file nghe gốc <strong>A60–A65</strong>, chấm điểm tự động và ghi âm luyện nói!
+            </p>
+          </div>
+
+          <div class="hero-mascot-cluster" aria-hidden="true">
+            <div class="mascot-main-badge">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Professor Owl" width="80" height="80" />
+              <div class="mascot-speech">Pick a Unit &amp; Start! 🎯</div>
+            </div>
+            <div class="floating-sticker fs-books">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4da/512.gif" alt="" width="38" height="38" />
+            </div>
+            <div class="floating-sticker fs-star">
+              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f31f/512.gif" alt="" width="36" height="36" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Info Bar -->
+      <section class="student-info-card">
+        <div class="input-group">
+          <label for="studentName">👨‍🎓 Student's Full Name (Họ và tên)</label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." autocomplete="name" />
+        </div>
+        <div class="input-group">
+          <label for="studentClass">🏫 Class (Lớp)</label>
+          <input type="text" id="studentClass" placeholder="Ví dụ: 7A1..." />
+        </div>
+        <div class="input-group">
+          <label for="studentDate">📅 Date (Ngày làm bài)</label>
+          <input type="date" id="studentDate" />
+        </div>
+        <div class="input-group">
+          <label>🔗 Chia sẻ nhanh</label>
+          <button class="btn btn-secondary" id="btnShareLink" type="button" style="width:100%">
+            🔗 Copy Link Bài Học
+          </button>
+        </div>
+      </section>
+
+      <!-- Storefront-Style Catalog Grid of Units -->
+      <div class="catalog-section-head">
+        <div>
+          <span class="sec-eyebrow">DANH MỤC BÀI HỌC THEO UNIT</span>
+          <h2>Chọn Unit Để Vào Học &amp; Thực Hành</h2>
+        </div>
+        <span class="catalog-count-pill">3 Units Sẵn Sàng</span>
+      </div>
+
+      <div class="unit-catalog-grid">
+        <!-- Card Unit 7 -->
+        <article class="unit-store-card" onclick="switchUnitView('unit7')">
+          <div class="usc-top">
+            <span class="usc-tag">UNIT 7 · REVIEW</span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3af/512.gif" alt="" width="44" height="44" />
+          </div>
+          <h3>Unit 7: Ôn Tập 6 Nguyên Âm</h3>
+          <p class="usc-ipa">/iː/ · /ɪ/ · /e/ · /æ/ · /ʌ/ · /ɑː/</p>
+          <p class="usc-desc">Trọn bộ 11 dạng bài tập từ Odd One Out, Classify, Minimal Pairs đến Luyện đọc bằng Micro.</p>
+          <div class="usc-meta">
+            <span>📝 11 Bài tập (133 ý)</span>
+            <span>🎙️ Speech Check</span>
+          </div>
+          <div class="usc-cta">Vào học Unit 7 →</div>
+        </article>
+
+        <!-- Card Unit 8 -->
+        <article class="unit-store-card featured-u8" onclick="switchUnitView('unit8')">
+          <div class="usc-top">
+            <span class="usc-tag tag-u8">UNIT 8 · MỚI</span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f98a/512.gif" alt="" width="44" height="44" />
+          </div>
+          <h3>Unit 8: Âm /ɒ/ (clock)</h3>
+          <p class="usc-ipa">Cặp âm /æ/ (hat) vs. /ɒ/ (hot)</p>
+          <p class="usc-desc">Giảng khẩu hình chi tiết, Minimal Pairs, Trọng âm câu, Quảng cáo 'Onwash', Ngữ điệu Gợi ý/Mệnh lệnh &amp; Bài tập mở rộng.</p>
+          <div class="usc-meta">
+            <span>📖 Trang 29–32</span>
+            <span>🎙️ Ghi âm &amp; Tick</span>
+          </div>
+          <div class="usc-cta">Vào học Unit 8 →</div>
+        </article>
+
+        <!-- Card Unit 9 -->
+        <article class="unit-store-card featured-u9" onclick="switchUnitView('unit9')">
+          <div class="usc-top">
+            <span class="usc-tag tag-u9">UNIT 9 · AUDIO A60–A65</span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f680/512.gif" alt="" width="44" height="44" />
+          </div>
+          <h3>Unit 9: Âm /ɔː/ (ball)</h3>
+          <p class="usc-ipa">Cặp âm /ɒ/ (Don) vs. /ɔː/ (Dawn)</p>
+          <p class="usc-desc">Tích hợp 6 file nghe gốc từ thư mục D:\Listening (A60–A65), Sports Report Radio 4, Ngữ điệu ngạc nhiên &amp; Bài tập đa dạng.</p>
+          <div class="usc-meta">
+            <span>🎧 6 File MP3 Gốc</span>
+            <span>📖 Trang 33–35</span>
+          </div>
+          <div class="usc-cta">Vào học Unit 9 →</div>
+        </article>
+      </div>
+
+      <!-- Author Contact Strip on Home -->
+      <section class="author-home-banner">
+        <div class="ahb-left">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f451/512.gif" alt="" width="48" height="48" />
+          <div>
+            <span class="ex-badge">TÁC GIẢ &amp; GIẢNG VIÊN BIÊN SOẠN</span>
+            <h3>Đặng Thái Khang</h3>
+            <p>Liên hệ tư vấn học liệu, hỗ trợ học viên &amp; cập nhật bài giảng mới nhất.</p>
+          </div>
+        </div>
+        <div class="ahb-actions">
+          <a class="btn btn-primary" href="tel:0374726829">📞 Gọi ngay: 0374726829</a>
+          <button type="button" class="btn btn-secondary" onclick="copyPhoneNumber()">📋 Copy SĐT</button>
+          <button type="button" class="btn btn-outline" onclick="switchUnitView('author')">Xem hồ sơ tác giả →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 1: UNIT 7 (EXISTING 11 EXERCISES)
+         ==================================================================== -->
+    <section id="viewUnit7" class="view-panel hidden-view">
+      <div class="unit-breadcrumb">
+        <button type="button" class="btn btn-outline" onclick="switchUnitView('home')">← Về Danh mục Unit</button>
+        <button type="button" class="btn btn-outline" id="btnToggleViewMode">🎯 Chế độ làm từng bài một</button>
+        <button type="button" class="btn btn-outline" id="btnResetAll">🔄 Làm lại Unit 7</button>
+      </div>
+
+      <!-- Unit 7 Hero Strip -->
+      <section class="hero-card" style="margin-bottom:20px;">
         <div class="hero-copy">
-          <div class="hero-badges-row">
-            <span class="hero-eyebrow">
-              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f393/512.gif" alt="" width="20" height="20" />
-              Interactive English Phonetics
-            </span>
-            <span class="diecut-sticker sticker-tilt-left">
-              <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3b6/512.gif" alt="" width="18" height="18" />
-              Listen &amp; Speak!
-            </span>
-          </div>
-
-          <h1 class="hero-title">UNIT 7 – PRONUNCIATION REVIEW</h1>
-          <p class="hero-subtitle">
-            Chinh phục 6 nguyên âm trọng tâm:
-            <strong class="ipa-highlight">/iː/ · /ɪ/ · /e/ · /æ/ · /ʌ/ · /ɑː/</strong>
-            — Bấm vào từng thẻ âm bên dưới để nghe phát âm chuẩn Anh-Anh!
-          </p>
+          <span class="hero-eyebrow">UNIT 7 – PRONUNCIATION REVIEW</span>
+          <h1 class="hero-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">ÔN TẬP 6 NGUYÊN ÂM: /iː/ · /ɪ/ · /e/ · /æ/ · /ʌ/ · /ɑː/</h1>
         </div>
-
-        <!-- Animated Classroom Sticker Showcase -->
-        <div class="hero-mascot-cluster" aria-hidden="true">
-          <div class="mascot-main-badge">
-            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Professor Owl" width="84" height="84" />
-            <div class="mascot-speech">Let's master 6 vowels! 🎯</div>
-          </div>
-          <div class="floating-sticker fs-books">
-            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4da/512.gif" alt="" width="40" height="40" />
-          </div>
-          <div class="floating-sticker fs-star">
-            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f31f/512.gif" alt="" width="38" height="38" />
-          </div>
+        <div class="phoneme-strip">
+          <button type="button" class="phoneme-chip" onclick="speakWord('sheep', this)">
+            <div><div class="phoneme-symbol">/iː/</div><div class="phoneme-example">sh<strong>ee</strong>p, gr<strong>ee</strong>n</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
+          <button type="button" class="phoneme-chip" onclick="speakWord('ship', this)">
+            <div><div class="phoneme-symbol">/ɪ/</div><div class="phoneme-example">sh<strong>i</strong>p, f<strong>i</strong>sh</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
+          <button type="button" class="phoneme-chip" onclick="speakWord('bed', this)">
+            <div><div class="phoneme-symbol">/e/</div><div class="phoneme-example">b<strong>e</strong>d, p<strong>e</strong>n</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
+          <button type="button" class="phoneme-chip" onclick="speakWord('cat', this)">
+            <div><div class="phoneme-symbol">/æ/</div><div class="phoneme-example">c<strong>a</strong>t, bl<strong>a</strong>ck</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
+          <button type="button" class="phoneme-chip" onclick="speakWord('cup', this)">
+            <div><div class="phoneme-symbol">/ʌ/</div><div class="phoneme-example">c<strong>u</strong>p, m<strong>o</strong>ther</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
+          <button type="button" class="phoneme-chip" onclick="speakWord('car', this)">
+            <div><div class="phoneme-symbol">/ɑː/</div><div class="phoneme-example">c<strong>ar</strong>, p<strong>ar</strong>k</div></div>
+            <span class="audio-wave-icon">🔊</span>
+          </button>
         </div>
-      </div>
+      </section>
 
-      <div class="phoneme-strip">
-        <button type="button" class="phoneme-chip" onclick="speakWord('sheep', this)">
-          <div>
-            <div class="phoneme-symbol">/iː/</div>
-            <div class="phoneme-example">sh<strong>ee</strong>p, gr<strong>ee</strong>n</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-        <button type="button" class="phoneme-chip" onclick="speakWord('ship', this)">
-          <div>
-            <div class="phoneme-symbol">/ɪ/</div>
-            <div class="phoneme-example">sh<strong>i</strong>p, f<strong>i</strong>sh</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-        <button type="button" class="phoneme-chip" onclick="speakWord('bed', this)">
-          <div>
-            <div class="phoneme-symbol">/e/</div>
-            <div class="phoneme-example">b<strong>e</strong>d, p<strong>e</strong>n</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-        <button type="button" class="phoneme-chip" onclick="speakWord('cat', this)">
-          <div>
-            <div class="phoneme-symbol">/æ/</div>
-            <div class="phoneme-example">c<strong>a</strong>t, bl<strong>a</strong>ck</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-        <button type="button" class="phoneme-chip" onclick="speakWord('cup', this)">
-          <div>
-            <div class="phoneme-symbol">/ʌ/</div>
-            <div class="phoneme-example">c<strong>u</strong>p, m<strong>o</strong>ther</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-        <button type="button" class="phoneme-chip" onclick="speakWord('car', this)">
-          <div>
-            <div class="phoneme-symbol">/ɑː/</div>
-            <div class="phoneme-example">c<strong>ar</strong>, p<strong>ar</strong>k</div>
-          </div>
-          <span class="audio-wave-icon">🔊</span>
-        </button>
-      </div>
+      <nav class="nav-tabs" id="exerciseTabs"></nav>
+      <div id="exercisesWrapper"></div>
     </section>
 
-    <!-- Student Info & Study Buddy Strip -->
-    <section class="student-info-card">
-      <div class="input-group">
-        <label for="studentName">👨‍🎓 Student's Full Name (Họ và tên)</label>
-        <input type="text" id="studentName" placeholder="Nhập họ và tên của em..." autocomplete="name" />
+    <!-- ====================================================================
+         VIEW 2: UNIT 8 (/ɒ/ clock)
+         ==================================================================== -->
+    <section id="viewUnit8" class="view-panel hidden-view">
+      <div class="unit-breadcrumb">
+        <button type="button" class="btn btn-outline" onclick="switchUnitView('home')">← Về Danh mục Unit</button>
+        <div class="unit-switch-pills">
+          <button type="button" class="btn btn-primary" onclick="switchUnitView('unit8')">Unit 8 (/ɒ/ clock)</button>
+          <button type="button" class="btn btn-outline" onclick="switchUnitView('unit9')">Chuyển sang Unit 9 (/ɔː/ ball) →</button>
+        </div>
       </div>
-      <div class="input-group">
-        <label for="studentClass">🏫 Class (Lớp)</label>
-        <input type="text" id="studentClass" placeholder="Ví dụ: 7A1..." />
-      </div>
-      <div class="input-group">
-        <label for="studentDate">📅 Date (Ngày làm bài)</label>
-        <input type="date" id="studentDate" />
-      </div>
-      <div class="input-group">
-        <label>🎛️ Chế độ hiển thị</label>
-        <button class="btn btn-outline" id="btnToggleViewMode" type="button" style="width:100%">
-          🎯 Chế độ làm từng bài một
-        </button>
-      </div>
+      <div id="unit8Workspace"></div>
     </section>
 
-    <!-- Encouraging Classroom Sticker Banner -->
-    <div class="study-sticker-strip" aria-label="Study Tips">
-      <div class="sticker-pill">
-        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4a1/512.gif" alt="Tip" width="28" height="28" />
-        <span><strong>Mẹo học nhanh:</strong> Bấm nút 🔊 ở từng câu để nghe giọng chuẩn trước khi chọn đáp án!</span>
+    <!-- ====================================================================
+         VIEW 3: UNIT 9 (/ɔː/ ball)
+         ==================================================================== -->
+    <section id="viewUnit9" class="view-panel hidden-view">
+      <div class="unit-breadcrumb">
+        <button type="button" class="btn btn-outline" onclick="switchUnitView('home')">← Về Danh mục Unit</button>
+        <div class="unit-switch-pills">
+          <button type="button" class="btn btn-outline" onclick="switchUnitView('unit8')">← Quay lại Unit 8 (/ɒ/ clock)</button>
+          <button type="button" class="btn btn-primary" onclick="switchUnitView('unit9')">Unit 9 (/ɔː/ ball)</button>
+        </div>
       </div>
-      <div class="sticker-pill">
-        <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/23f0/512.gif" alt="Auto history" width="26" height="26" />
-        <span>Mỗi lần bấm <strong>Kiểm tra bài</strong> hoặc <strong>Nộp bài</strong> đều được lưu tự động vào <strong>📜 Lịch sử</strong>.</span>
+      <div id="unit9Workspace"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: AUTHOR PAGE (ĐẶNG THÁI KHANG - 0374726829)
+         ==================================================================== -->
+    <section id="viewAuthor" class="view-panel hidden-view">
+      <div class="unit-breadcrumb">
+        <button type="button" class="btn btn-outline" onclick="switchUnitView('home')">← Về Danh mục Unit</button>
       </div>
-    </div>
+      <div class="author-profile-card">
+        <div class="ap-header">
+          <div class="ap-avatar">
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Đặng Thái Khang" width="88" height="88" />
+          </div>
+          <div>
+            <span class="ex-badge">TÁC GIẢ BIÊN SOẠN &amp; PHÁT TRIỂN NỀN TẢNG</span>
+            <h1 class="ap-name">Đặng Thái Khang</h1>
+            <p class="ap-role">Giáo viên &amp; Người thiết kế hệ thống luyện phát âm tiếng Anh tương tác</p>
+          </div>
+        </div>
 
-    <!-- Quick Navigation Tabs -->
-    <nav class="nav-tabs" id="exerciseTabs" aria-label="Danh sách bài tập"></nav>
-
-    <!-- All 11 Exercises Container -->
-    <div id="exercisesWrapper"></div>
+        <div class="ap-grid">
+          <div class="ap-info-box">
+            <span class="ap-label">📞 Số điện thoại / Zalo liên hệ</span>
+            <strong class="ap-val">0374726829</strong>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+              <a class="btn btn-primary" href="tel:0374726829">📞 Gọi 0374726829</a>
+              <button type="button" class="btn btn-secondary" onclick="copyPhoneNumber()">📋 Sao chép SĐT</button>
+            </div>
+          </div>
+          <div class="ap-info-box">
+            <span class="ap-label">📚 Nội dung đã triển khai</span>
+            <ul class="ap-list">
+              <li>✅ <strong>Unit 7:</strong> Ôn tập 6 nguyên âm /iː/ – /ɑː/ (11 bài tập)</li>
+              <li>✅ <strong>Unit 8:</strong> Âm /ɒ/ (clock) – Giảng khẩu hình, Minimal Pairs, Quảng cáo Onwash, Ngữ điệu &amp; Bài tập mở rộng</li>
+              <li>✅ <strong>Unit 9:</strong> Âm /ɔː/ (ball) – File nghe gốc A60–A65, Radio Station 4, Ngữ điệu ngạc nhiên &amp; Bài tập mở rộng</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Result Summary Modal -->
@@ -196,7 +461,7 @@
       <h2 id="modalStudentInfo" class="modal-heading">Chúc mừng em đã hoàn thành!</h2>
       <div class="score-circle">
         <span class="big-num" id="modalScorePoint">0.0</span>
-        <span class="sub-num" id="modalScoreRaw">0 / 133 ý đúng</span>
+        <span class="sub-num" id="modalScoreRaw">0 / 0 ý đúng</span>
       </div>
       <p id="modalFeedbackMsg" class="modal-feedback-text"></p>
       <div class="saved-history-pill">
@@ -211,7 +476,7 @@
     </div>
   </div>
 
-  <!-- Submission & Check History Modal / Drawer -->
+  <!-- History Modal / Drawer -->
   <div class="history-modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
     <div class="history-panel">
       <div class="history-header">
@@ -219,7 +484,7 @@
           <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="" width="36" height="36" />
           <div>
             <h2 id="historyModalTitle">Lịch sử Nộp bài &amp; Kiểm tra</h2>
-            <p class="history-sub">Tự động lưu mỗi khi em nhấn Nộp toàn bài hoặc Kiểm tra từng bài</p>
+            <p class="history-sub">Tự động lưu kết quả Unit 7, Unit 8 và Unit 9</p>
           </div>
         </div>
         <button class="btn-icon-close" type="button" onclick="closeHistoryModal()" aria-label="Đóng lịch sử">✕</button>
@@ -231,7 +496,7 @@
           <strong class="h-stat-val" id="hStatTotal">0</strong>
         </div>
         <div class="h-stat-card">
-          <span class="h-stat-label">Điểm nộp cao nhất</span>
+          <span class="h-stat-label">Điểm cao nhất</span>
           <strong class="h-stat-val accent-gold" id="hStatBest">—</strong>
         </div>
         <div class="h-stat-card">
@@ -256,8 +521,10 @@
   </div>
 
   <!-- Toast -->
-  <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã sao chép link bài tập!</div>
+  <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã sao chép!</div>
 
+  <script src="unit8-9-data.js"></script>
   <script src="app.js"></script>
+  <script src="unit8-9-app.js"></script>
 </body>
 </html>
