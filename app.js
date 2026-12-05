@@ -1008,6 +1008,9 @@ function recordHistoryEntry({ type, exId = null, title, correct, total, breakdow
   const list = loadHistory();
   list.unshift(entry);
   saveHistoryList(list);
+  if (typeof syncSubmissionToGoogleSheet === 'function') {
+    syncSubmissionToGoogleSheet(entry);
+  }
   if (document.getElementById('historyModal')?.classList.contains('open')) {
     renderHistoryList();
   }

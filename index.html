@@ -94,6 +94,10 @@
           👨‍🏫 Tác giả
         </button>
 
+        <button type="button" class="btn btn-nav-pill" id="btnTeacherCloud" onclick="openTeacherCloudModal()" title="Kết nối Google Sheet & Xem điểm cả lớp">
+          <span>☁️ Bảng điểm Lớp</span>
+        </button>
+
         <button type="button" class="btn btn-theme-toggle" id="btnThemeToggle" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">
           <span class="theme-icon">☀️</span>
         </button>
@@ -176,6 +180,13 @@
         </button>
 
         <div class="drawer-group-label">TIỆN ÍCH HỌC VIÊN</div>
+        <button type="button" class="drawer-link" onclick="closeCategoryDrawer(); openTeacherCloudModal();">
+          <span>☁️</span>
+          <div>
+            <strong>Bảng Điểm Lớp (Google Sheets)</strong>
+            <small>Xem bài nộp của tất cả học sinh từ máy khác</small>
+          </div>
+        </button>
         <button type="button" class="drawer-link" onclick="closeCategoryDrawer(); openHistoryModal();">
           <span>📜</span>
           <div>
@@ -509,7 +520,7 @@
       <p id="modalFeedbackMsg" class="modal-feedback-text"></p>
       <div class="saved-history-pill">
         <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/2705/512.gif" alt="" width="18" height="18" />
-        <span>Đã lưu kết quả này vào Lịch sử làm bài</span>
+        <span id="modalCloudSyncMsg">Đã lưu kết quả này vào Lịch sử làm bài</span>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" type="button" onclick="closeModal()">👀 Xem chi tiết đáp án</button>
@@ -563,11 +574,61 @@
     </div>
   </div>
 
+  <!-- Teacher Cloud / Google Sheets Dashboard Modal -->
+  <div class="summary-modal-backdrop" id="teacherCloudModal" role="dialog" aria-modal="true" aria-labelledby="cloudModalTitle">
+    <div class="cloud-modal-card">
+      <div class="history-header" style="margin-bottom:14px;">
+        <div class="history-title-row">
+          <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f4da/512.gif" alt="" width="38" height="38" />
+          <div>
+            <h2 id="cloudModalTitle">Bảng Điểm Lớp Online (Google Sheets)</h2>
+            <p class="history-sub">Thu thập tự động điểm &amp; bài nộp của mọi học sinh từ bất kỳ thiết bị nào</p>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="cloud-status-pill" id="cloudSyncBadge">☁️ Chưa nối Sheet</span>
+          <button class="btn-icon-close" type="button" onclick="closeTeacherCloudModal()" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <!-- Setup Panel -->
+      <div class="cloud-setup-box">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <strong>⚙️ Bước kết nối Google Sheet (Chỉ làm 1 lần):</strong>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="copyAppsScriptCode()">📋 Copy code Apps Script</button>
+            <button type="button" class="btn btn-outline" onclick="copyStudentLinkWithSheet()">🔗 Copy Link kèm Sheet cho HS</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="url" id="gsheetUrlInput" class="sol-wide-input" style="flex:1; min-width:240px; margin-top:0;"
+                 placeholder="Dán URL Google Apps Script (https://script.google.com/macros/s/.../exec) vào đây..." />
+          <button type="button" class="btn btn-primary" onclick="saveGSheetUrlFromInput()">💾 Lưu &amp; Tải điểm</button>
+          <button type="button" class="btn btn-danger-ghost" onclick="clearGSheetUrlConfig()">Ngắt kết nối</button>
+        </div>
+        <small style="display:block; margin-top:8px; color:var(--text-muted);">
+          Hướng dẫn nhanh: Mở Google Sheet → <em>Extensions (Tiện ích mở rộng) → Apps Script</em> → Dán code đã copy → <em>Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone)</em> → Dán link <code>/exec</code> vào ô trên.
+        </small>
+      </div>
+
+      <!-- Filter & Refresh Bar -->
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:14px 0;">
+        <input type="search" id="cloudSearchInput" class="sol-wide-input" style="max-width:340px; margin-top:0;"
+               placeholder="🔍 Lọc theo tên học sinh, lớp hoặc bài..." oninput="renderCloudRowsTable()" />
+        <button type="button" class="btn btn-primary" onclick="fetchGoogleSheetRows()">🔄 Làm mới bảng điểm</button>
+      </div>
+
+      <!-- Live Rows Table -->
+      <div id="cloudTableContainer" style="max-height:360px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã sao chép!</div>
 
   <script src="unit8-9-data.js"></script>
   <script src="solutions-4d-data.js"></script>
+  <script src="cloud-sync.js"></script>
   <script src="app.js"></script>
   <script src="unit8-9-app.js"></script>
   <script src="solutions-4d-app.js"></script>

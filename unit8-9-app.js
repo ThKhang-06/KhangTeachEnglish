@@ -100,6 +100,10 @@ function copyPhoneNumber() {
 }
 
 function copyShareLink() {
+  if (typeof copyStudentLinkWithSheet === 'function') {
+    copyStudentLinkWithSheet();
+    return;
+  }
   navigator.clipboard.writeText(window.location.href).then(() => {
     showToast('🔗 Đã copy link học liệu! Có thể gửi ngay cho học sinh.');
   });
