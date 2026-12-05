@@ -77,6 +77,7 @@ function switchUnitView(viewName) {
     unit7: 'viewUnit7',
     unit8: 'viewUnit8',
     unit9: 'viewUnit9',
+    sol4d: 'viewSol4D',
     author: 'viewAuthor'
   };
   Object.keys(map).forEach(k => {
@@ -86,7 +87,7 @@ function switchUnitView(viewName) {
 
   document.getElementById('topNavHome')?.classList.toggle('active', viewName === 'home');
   document.getElementById('topNavAuthor')?.classList.toggle('active', viewName === 'author');
-  document.getElementById('btnUnitDropdown')?.classList.toggle('active', ['unit7', 'unit8', 'unit9'].includes(viewName));
+  document.getElementById('btnUnitDropdown')?.classList.toggle('active', ['unit7', 'unit8', 'unit9', 'sol4d'].includes(viewName));
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
   updateUnifiedProgress();
@@ -121,6 +122,8 @@ function resetCurrentUnitConfirm() {
     };
     renderUnit9();
     showToast('🔄 Đã làm mới Unit 9!');
+  } else if (U89_STATE.currentView === 'sol4d') {
+    if (typeof resetSol4D === 'function') resetSol4D();
   } else {
     if (confirm('Em có chắc muốn làm lại toàn bộ Unit 7 không?')) {
       for (let i = 1; i <= 11; i++) resetSingleExercise(i);
@@ -1143,6 +1146,8 @@ function updateUnifiedProgress() {
     const pct = Math.min(100, Math.round((ans / tot) * 100));
     document.getElementById('globalProgressFill').style.width = `${pct}%`;
     document.getElementById('globalProgressText').textContent = `U9: ${pct}% (${ans}/${tot})`;
+  } else if (U89_STATE.currentView === 'sol4d') {
+    if (typeof updateSol4DProgress === 'function') updateSol4DProgress();
   } else {
     updateGlobalProgress();
   }
@@ -1164,6 +1169,8 @@ function submitActiveUnit() {
     const c = r1.correct + r2.correct + r3.correct;
     const t = r1.total + r2.total + r3.total;
     showFinalSummaryModal('Unit 9 (/ɔː/ ball)', c, t);
+  } else if (U89_STATE.currentView === 'sol4d') {
+    if (typeof submitAllSol4D === 'function') submitAllSol4D();
   } else {
     if (U89_STATE.currentView !== 'unit7') switchUnitView('unit7');
     gradeAllExercises();

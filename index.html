@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pronunciation Hub – Unit 7, 8 &amp; 9 | Tác giả: Đặng Thái Khang</title>
-  <meta name="description" content="Hệ thống luyện phát âm tiếng Anh tương tác Unit 7, Unit 8 (/ɒ/ clock) và Unit 9 (/ɔː/ ball) kèm file nghe gốc, ghi âm luyện nói, chấm điểm và lưu lịch sử. Tác giả: Đặng Thái Khang - 0374726829." />
+  <title>KhangTeachEnglish – Pronunciation &amp; Pre-Intermediate Solutions | Đặng Thái Khang</title>
+  <meta name="description" content="KhangTeachEnglish: Hệ thống luyện phát âm Unit 7, 8, 9 và Ngữ pháp Pre-Intermediate Solutions Unit 4D (Comparison, Superlative, Too & Enough). Tác giả: Đặng Thái Khang - 0374726829." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -43,8 +43,8 @@
           <img class="mini-sticker" src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f989/512.gif" alt="Owl mascot" width="32" height="32" />
           <div>
             <div class="brand-title-row">
-              <span class="brand-badge">ENGLISH LAB</span>
-              <span class="brand-name">Pronunciation Hub</span>
+              <span class="brand-badge">KHANGTEACHENGLISH</span>
+              <span class="brand-name">English Hub</span>
             </div>
             <div class="brand-author-mini">Tác giả: <strong>Đặng Thái Khang</strong> · 0374726829</div>
           </div>
@@ -82,6 +82,10 @@
             <button type="button" onclick="switchUnitView('unit9'); closeUnitDropdown();">
               <span class="ud-tag tag-u9">Unit 9</span>
               <span>Âm /ɔː/ ball &amp; Audio A60–A65</span>
+            </button>
+            <button type="button" onclick="switchUnitView('sol4d'); closeUnitDropdown();">
+              <span class="ud-tag tag-sol">Solutions 4D</span>
+              <span>Comparison, Superlative, Too &amp; Enough</span>
             </button>
           </div>
         </div>
@@ -159,6 +163,15 @@
           <div>
             <strong>Unit 9 – Âm /ɔː/ (ball)</strong>
             <small>Audio gốc A60–A65, Radio 4, Ngạc nhiên</small>
+          </div>
+        </button>
+
+        <div class="drawer-group-label">PRE-INTERMEDIATE SOLUTIONS</div>
+        <button type="button" class="drawer-link unit-item" onclick="switchUnitView('sol4d'); closeCategoryDrawer();">
+          <span class="dl-badge sol">4D</span>
+          <div>
+            <strong>Unit 4D – Superlative, Too &amp; Enough</strong>
+            <small>Lý thuyết &amp; 10 Phần ôn tập Comparison (140 câu)</small>
           </div>
         </button>
 
@@ -260,10 +273,10 @@
       <!-- Storefront-Style Catalog Grid of Units -->
       <div class="catalog-section-head">
         <div>
-          <span class="sec-eyebrow">DANH MỤC BÀI HỌC THEO UNIT</span>
-          <h2>Chọn Unit Để Vào Học &amp; Thực Hành</h2>
+          <span class="sec-eyebrow">DANH MỤC BÀI HỌC THEO SÁCH &amp; UNIT</span>
+          <h2>Chọn Unit Hoặc Giáo Trình Để Vào Học &amp; Thực Hành</h2>
         </div>
-        <span class="catalog-count-pill">3 Units Sẵn Sàng</span>
+        <span class="catalog-count-pill">4 Khóa Học Sẵn Sàng</span>
       </div>
 
       <div class="unit-catalog-grid">
@@ -313,6 +326,22 @@
             <span>📖 Trang 33–35</span>
           </div>
           <div class="usc-cta">Vào học Unit 9 →</div>
+        </article>
+
+        <!-- Card Pre-Intermediate Solutions Unit 4D -->
+        <article class="unit-store-card featured-sol" onclick="switchUnitView('sol4d')">
+          <div class="usc-top">
+            <span class="usc-tag tag-sol">SOLUTIONS · UNIT 4D</span>
+            <img src="https://fonts.gstatic.com/s/e/notoemoji/latest/1f3c6/512.gif" alt="" width="44" height="44" />
+          </div>
+          <h3>Pre-Intermediate Solutions: Unit 4D</h3>
+          <p class="usc-ipa">Superlative, Comparative, As...as, Too &amp; Enough</p>
+          <p class="usc-desc">Tổng hợp lý thuyết trọng tâm Unit 4D cùng 10 Phần bài tập (Trắc nghiệm, Chia từ, Viết lại câu, Sửa lỗi sai, Sắp xếp, Đọc điền, Dịch câu, Challenge).</p>
+          <div class="usc-meta">
+            <span>📘 10 Phần + Too/Enough</span>
+            <span>✍️ 140 Câu có đáp án</span>
+          </div>
+          <div class="usc-cta">Vào học Solutions 4D →</div>
         </article>
       </div>
 
@@ -408,6 +437,20 @@
         </div>
       </div>
       <div id="unit9Workspace"></div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3B: PRE-INTERMEDIATE SOLUTIONS - UNIT 4D
+         ==================================================================== -->
+    <section id="viewSol4D" class="view-panel hidden-view">
+      <div class="unit-breadcrumb">
+        <button type="button" class="btn btn-outline" onclick="switchUnitView('home')">← Về Danh mục KhangTeachEnglish</button>
+        <div class="unit-switch-pills">
+          <button type="button" class="btn btn-outline" onclick="resetCurrentUnitConfirm()">🔄 Làm lại Unit 4D</button>
+          <button type="button" class="btn btn-primary" onclick="switchUnitView('sol4d')">Solutions – Unit 4D</button>
+        </div>
+      </div>
+      <div id="sol4dWorkspace"></div>
     </section>
 
     <!-- ====================================================================
@@ -524,7 +567,9 @@
   <div class="toast" id="toastMsg" role="status" aria-live="polite">Đã sao chép!</div>
 
   <script src="unit8-9-data.js"></script>
+  <script src="solutions-4d-data.js"></script>
   <script src="app.js"></script>
   <script src="unit8-9-app.js"></script>
+  <script src="solutions-4d-app.js"></script>
 </body>
 </html>

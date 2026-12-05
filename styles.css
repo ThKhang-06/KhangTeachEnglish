@@ -2663,3 +2663,98 @@ body {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Pre-Intermediate Solutions Unit 4D Accent & Passage Cards */
+.ud-tag.tag-sol,
+.dl-badge.sol {
+  background: #0ea5e9;
+  color: #ffffff;
+}
+.unit-store-card.featured-sol {
+  border-top: 4px solid #38bdf8;
+}
+.usc-tag.tag-sol {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.sol-theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.sol-theory-card {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sol-formula-box {
+  background: var(--surface-input);
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.sol-points {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.sol-passage-box {
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-bright);
+  border-radius: 16px;
+  padding: 22px 24px;
+  line-height: 2.35;
+  font-size: 1.06rem;
+}
+.sol-inline-blank {
+  width: 145px;
+  padding: 4px 10px;
+  margin: 0 4px;
+  border: 1.5px solid var(--primary);
+  border-radius: 8px;
+  background: var(--surface-input);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.96rem;
+  font-family: inherit;
+}
+.sol-inline-blank.is-correct {
+  border-color: var(--success) !important;
+  background: var(--success-bg) !important;
+  color: var(--success-ink) !important;
+}
+.sol-inline-blank.is-wrong {
+  border-color: var(--danger) !important;
+  background: var(--danger-bg) !important;
+  color: var(--danger-ink) !important;
+}
+
+.sol-wide-input {
+  width: 100%;
+  padding: 9px 13px;
+  border: 1.5px solid var(--border-bright);
+  border-radius: 10px;
+  background: var(--surface-input);
+  color: var(--text-main);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-family: inherit;
+  margin-top: 8px;
+}
+.sol-wide-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
